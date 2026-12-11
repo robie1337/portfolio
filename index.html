@@ -1,351 +1,326 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-type="service" data-radius="sharp" data-buttons="solid" data-motion>
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="color-scheme" content="dark">
-  <title>Mahmoud Rabie — Electrical Engineering Portfolio</title>
-  <meta name="description" content="Portfolio of Mahmoud Rabie — third-year UBC electrical engineering student building FPGA accelerators, silicon photonics, and machine-learning systems. Seeking Fall 2026 co-op.">
-  <meta property="og:title" content="Mahmoud Rabie — Electrical Engineering Portfolio">
-  <meta property="og:description" content="FPGA accelerators, silicon photonics, machine learning. UBC Electrical Engineering, seeking Fall 2026 co-op.">
-  <meta property="og:type" content="website">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
-  <script>document.documentElement.classList.add('js')</script>
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Mahmoud Rabie",
-    "email": "mailto:mahmoudrabie2006216@gmail.com",
-    "url": "https://github.com/robie1337",
-    "sameAs": ["https://www.linkedin.com/in/mahmoudrabie21", "https://github.com/robie1337"],
-    "jobTitle": "Electrical Engineering Student",
-    "affiliation": { "@type": "CollegeOrUniversity", "name": "University of British Columbia" }
-  }
-  </script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mahmoud Rabie: electrical engineering student at UBC</title>
+<meta name="description" content="FPGA, photonics and quantum network projects by a third-year electrical engineering student at UBC, with the results from each.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mahmoud Rabie: electrical engineering student at UBC">
+<meta property="og:description" content="FPGA, photonics and quantum network projects, with the results from each.">
+<meta property="og:image" content="https://robie1337.github.io/portfolio/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#ffffff">
+<!-- canonical: robie1337.github.io/portfolio is not the owner's own domain, so none yet -->
+<meta name="site-kind" content="other">
+<meta name="page-type" content="service">
+<link rel="preload" href="fonts/ibm-plex-sans-100-700-normal-latin-924cb912.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="css/site.css">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/picture-develops/moment.js">
 </head>
 <body>
-  <a class="skip mono" href="#work">Jump to the work ↓</a>
-  <div class="grain" aria-hidden="true"></div>
-
-  <div id="masthead-sentinel" aria-hidden="true"></div>
-  <header class="masthead" id="top">
-    <a class="masthead__name mono" href="#top">MAHMOUD&nbsp;RABIE</a>
-    <nav class="masthead__nav" aria-label="Sections">
-      <a class="navlink mono" href="#work">WORK</a>
-      <a class="navlink mono" href="#research">RESEARCH</a>
-      <a class="navlink mono" href="#about">ABOUT</a>
-      <a class="navlink mono" href="#contact">CONTACT</a>
+<!-- kind: service (a person people hire). Deal: palette from the owner's own colours (start.mjs brand:
+     #FFFFFF / #111111 / #FF4F00, plex, sharp; corners 0 as on the approved board A); nav nav-mega,
+     built as board A's plain bar since no picture card exists for a panel; footer footer-dark; close
+     close-type; rhythm space; buttons solid; mark stack. Hero: board A's spec sheet (the dealt film
+     hero needs a film that does not exist). Moment: picture-develops on the portrait in About. -->
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="#top"><span class="mark" data-mark="stack" aria-hidden="true"></span>Mahmoud Rabie</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="#projects">Projects</a></div>
+      <div class="nav__item"><a class="nav__link" href="#research">Research</a></div>
+      <div class="nav__item"><a class="nav__link" href="#experience">Experience</a></div>
+      <div class="nav__item"><a class="nav__link" href="#about">About</a></div>
     </nav>
-  </header>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="Rabie_Mahmoud_Resume.pdf">Resume</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
 
-  <main>
-    <!-- ───────────────────────── HERO ───────────────────────── -->
-    <section class="hero" aria-labelledby="hero-title">
-      <canvas id="beam" aria-hidden="true"></canvas>
-      <div class="hero__inner">
-        <p class="kicker mono">ELECTRICAL ENGINEERING · UNIVERSITY OF BRITISH COLUMBIA</p>
-        <h1 id="hero-title">I'm <em>Mahmoud</em>.</h1>
-        <p class="hero__sub">Third-year electrical engineering student building FPGA accelerators,
-          silicon photonics, and machine-learning systems — from the physics to the
-          firmware to the site that ships it.</p>
-        <p class="stamp mono" role="note">SEEKING FALL 2026 CO-OP · HARDWARE / PHOTONICS / ML / SOFTWARE</p>
-        <ul class="linkrow mono">
-          <li><a href="https://github.com/robie1337" rel="me">GITHUB&nbsp;↗</a></li>
-          <li><a href="https://www.linkedin.com/in/mahmoudrabie21" rel="me">LINKEDIN&nbsp;↗</a></li>
-          <li><a href="Rabie_Mahmoud_Resume.pdf">RESUME.PDF&nbsp;↓</a></li>
-          <li><a href="mailto:mahmoudrabie2006216@gmail.com?subject=Co-op%20Inquiry%20%E2%80%94%20REF%3A%20MR-2026">EMAIL</a></li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- ───────────────────────── TICKER ───────────────────────── -->
-    <div class="ticker" role="region" aria-label="Technical skills">
-      <button class="ticker__toggle mono" id="ticker-toggle" aria-label="Pause the skills ticker">PAUSE</button>
-      <div class="ticker__viewport">
-        <div class="ticker__track" id="ticker-track">
-          <ul class="ticker__list mono">
-            <li>VERILOG</li><li>✦</li><li>YOSYS</li><li>✦</li><li>PYTHON</li><li>✦</li>
-            <li>TENSORFLOW</li><li>✦</li><li>PYTORCH</li><li>✦</li><li>MEEP&nbsp;FDTD</li><li>✦</li>
-            <li>C/C++</li><li>✦</li><li>MATLAB</li><li>✦</li><li>REACT</li><li>✦</li>
-            <li>SUPABASE</li><li>✦</li><li>POSTGRESQL</li><li>✦</li><li>ESP32</li><li>✦</li>
-            <li>KICAD</li><li>✦</li><li>LINUX</li><li>✦</li><li>GIT</li><li>✦</li>
-          </ul>
-          <ul class="ticker__list mono" aria-hidden="true">
-            <li>VERILOG</li><li>✦</li><li>YOSYS</li><li>✦</li><li>PYTHON</li><li>✦</li>
-            <li>TENSORFLOW</li><li>✦</li><li>PYTORCH</li><li>✦</li><li>MEEP&nbsp;FDTD</li><li>✦</li>
-            <li>C/C++</li><li>✦</li><li>MATLAB</li><li>✦</li><li>REACT</li><li>✦</li>
-            <li>SUPABASE</li><li>✦</li><li>POSTGRESQL</li><li>✦</li><li>ESP32</li><li>✦</li>
-            <li>KICAD</li><li>✦</li><li>LINUX</li><li>✦</li><li>GIT</li><li>✦</li>
-          </ul>
+<main id="top">
+  <section class="hero hero-sheet" data-enter aria-labelledby="hero-h">
+    <div class="wrap">
+      <div class="hero-text">
+        <h1 id="hero-h">Mahmoud Rabie</h1>
+        <div class="grid hero-split">
+          <div class="hero-copy span-5">
+            <p class="hero__lead">I'm a third-year electrical engineering student at UBC, graduating in April 2029.<span class="lead__more"> I build digital hardware on FPGAs. I've also designed a silicon photonic device in simulation and done research on quantum networks.</span></p>
+            <div class="btn-row">
+              <a class="btn btn--primary" href="Rabie_Mahmoud_Resume.pdf">Resume<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+              <a class="btn btn--secondary" href="mailto:mahmoudrabie2006216@gmail.com">Email me</a>
+            </div>
+            <div class="spec">
+              <p class="spec__title">FPGA digit recogniser <span class="muted">2026</span></p>
+              <ul class="rows rows--spec">
+                <li class="more"><span class="rows__name">Board</span><span class="rows__value">Tang Nano 9K (GW1NR-9)</span></li>
+                <li class="more"><span class="rows__name">Network</span><span class="rows__value">784-32-10, INT8, in Verilog</span></li>
+                <li><span class="rows__name">Accuracy</span><span class="rows__value">96.6% of 1,000 test digits</span></li>
+                <li><span class="rows__name">Matches its golden model</span><span class="rows__value">1,000 of 1,000</span></li>
+                <li><span class="rows__name">Status</span><span class="rows__value status">Runs standalone from flash</span></li>
+              </ul>
+              <a class="link" href="projects/fpga-digit-recogniser/">Read the build log</a>
+            </div>
+          </div>
+          <figure class="hero-visual span-7 start-6 frame plate plate--fpga">
+            <img class="plate__weights" src="img/fpga/weights.webp" srcset="img/fpga/weights-728.webp 728w, img/fpga/weights.webp 1456w" sizes="(max-width: 639px) calc(100vw - 48px), (max-width: 1023px) calc(100vw - 96px), 50vw" alt="The 32 weight maps of the network's first layer as the FPGA stores them, 28 by 28 each: orange weights are positive, ink weights negative" width="1456" height="720" fetchpriority="high">
+            <div class="run">
+              <img class="run__digit" src="img/fpga/digit.png" alt="A handwritten 7 from the MNIST test set" width="280" height="280">
+<!-- chart:scores -->
+<div class="scores" role="img" aria-label="The ten output scores for this digit, from the FPGA's integer model: 7 is highest at 75, then 3 at 53" data-tips>
+  <svg class="scores__plot" viewBox="0 0 100 128" preserveAspectRatio="none" aria-hidden="true"><rect class="scores__bar" x="2" y="80" width="6" height="5"/><rect class="scores__bar" x="12" y="76" width="6" height="4"/><rect class="scores__bar" x="22" y="43" width="6" height="37"/><rect class="scores__bar" x="32" y="27" width="6" height="53"/><rect class="scores__bar" x="42" y="80" width="6" height="32"/><rect class="scores__bar" x="52" y="66" width="6" height="14"/><rect class="scores__bar" x="62" y="80" width="6" height="43"/><rect class="scores__bar is-top" x="72" y="5" width="6" height="75"/><rect class="scores__bar" x="82" y="50" width="6" height="30"/><rect class="scores__bar" x="92" y="50" width="6" height="30"/><line class="scores__zero" x1="0" x2="100" y1="80" y2="80"/><rect class="scores__hit" x="0" y="0" width="10" height="128" data-tip="Digit 0: score −5"/><rect class="scores__hit" x="10" y="0" width="10" height="128" data-tip="Digit 1: score 4"/><rect class="scores__hit" x="20" y="0" width="10" height="128" data-tip="Digit 2: score 37"/><rect class="scores__hit" x="30" y="0" width="10" height="128" data-tip="Digit 3: score 53"/><rect class="scores__hit" x="40" y="0" width="10" height="128" data-tip="Digit 4: score −32"/><rect class="scores__hit" x="50" y="0" width="10" height="128" data-tip="Digit 5: score 14"/><rect class="scores__hit" x="60" y="0" width="10" height="128" data-tip="Digit 6: score −43"/><rect class="scores__hit" x="70" y="0" width="10" height="128" data-tip="Digit 7: score 75"/><rect class="scores__hit" x="80" y="0" width="10" height="128" data-tip="Digit 8: score 30"/><rect class="scores__hit" x="90" y="0" width="10" height="128" data-tip="Digit 9: score 30"/></svg>
+  <ol class="scores__labels" aria-hidden="true"><li>0</li><li>1</li><li>2</li><li>3</li><li>4</li><li>5</li><li>6</li><li class="is-top">7</li><li>8</li><li>9</li></ol>
+</div>
+<!-- /chart:scores -->
+            </div>
+          </figure>
         </div>
       </div>
     </div>
+  </section>
 
-    <!-- ───────────────────────── §01 WORK ───────────────────────── -->
-    <section class="section" id="work" aria-labelledby="work-title">
-      <header class="section__head">
-        <span class="section__index" aria-hidden="true">01</span>
-        <h2 id="work-title">Selected <em>work</em></h2>
-        <div class="filters" role="group" aria-label="Filter projects by domain">
-          <button class="filter mono is-active" data-filter="all" aria-pressed="true">ALL</button>
-          <button class="filter mono" data-filter="hardware" aria-pressed="false">HARDWARE</button>
-          <button class="filter mono" data-filter="ml" aria-pressed="false">ML</button>
-          <button class="filter mono" data-filter="software" aria-pressed="false">SOFTWARE</button>
-        </div>
-      </header>
-
-      <ol class="records">
-
-        <!-- 01 FPGA -->
-        <li><article class="record" data-domains="hardware ml" data-reveal>
-          <span class="record__numeral" aria-hidden="true">01</span>
-          <div class="record__body">
-            <p class="record__meta mono">MAY 2026 — PRESENT · BOARD BRING-UP</p>
-            <h3 class="record__title"><a href="https://github.com/robie1337" class="record__link">Neural-network inference on a $15 FPGA</a></h3>
-            <p class="record__problem">Can a 9K-LUT hobby FPGA run real CNN inference with a fully open toolchain?</p>
-            <p class="record__desc">An INT8-quantized MNIST accelerator written in Verilog for the GoWin
-              GW1NR-9: parameterized multiply-accumulate datapath with INT32 accumulation, BRAM-backed
-              weight storage, and a UART host interface. The whole flow is open source — Yosys synthesis,
-              nextpnr place-and-route, USB-JTAG programming — running under Linux, with the accelerator
-              now in board bring-up.</p>
-            <p class="record__metric mono">INT8 MAC DATAPATH · FULLY OPEN TOOLCHAIN</p>
-            <ul class="record__tags mono">
-              <li>VERILOG</li><li>YOSYS</li><li>NEXTPNR</li><li>UART</li><li>LINUX</li>
-            </ul>
-          </div>
-          <figure class="record__fig" aria-hidden="true">
-            <svg viewBox="0 0 200 140" fill="none" stroke="currentColor" stroke-width="1">
-              <rect x="30" y="20" width="140" height="100"/>
-              <rect x="50" y="40" width="20" height="20"/><rect x="80" y="40" width="20" height="20"/><rect x="110" y="40" width="20" height="20"/><rect x="140" y="40" width="20" height="20"/>
-              <rect x="50" y="70" width="20" height="20"/><rect x="80" y="70" width="20" height="20"/><rect x="110" y="70" width="20" height="20"/><rect x="140" y="70" width="20" height="20"/>
-              <path d="M30 50 L10 50 M30 80 L10 80 M170 50 L190 50 M170 80 L190 80 M70 20 L70 6 M100 20 L100 6 M130 20 L130 6 M70 120 L70 134 M100 120 L100 134 M130 120 L130 134"/>
-            </svg>
-          </figure>
-        </article></li>
-
-        <!-- 02 PHOTONIC -->
-        <li><article class="record" data-domains="hardware" data-reveal>
-          <span class="record__numeral" aria-hidden="true">02</span>
-          <div class="record__body">
-            <p class="record__meta mono">APR — JUN 2026 · V1 COMPLETE</p>
-            <h3 class="record__title"><a href="https://github.com/robie1337" class="record__link">Inverse-designing silicon photonics with adjoint FDTD</a></h3>
-            <p class="record__problem">Hand-drawing nanophotonic geometry is guesswork — let gradients draw it instead.</p>
-            <p class="record__desc">A Python topology-optimization pipeline on MEEP's FDTD adjoint solver,
-              with every gradient verified against brute-force finite differences to under 1% before each run.
-              It produced a 1×2 power splitter at 99.9% transmission (50.0/50.0 split) and a 1310/1550&nbsp;nm
-              wavelength duplexer near −17&nbsp;dB crosstalk — re-optimized through a 0.12&nbsp;µm
-              minimum-feature filter so the final binary silicon/oxide geometry is actually fabricable.</p>
-            <p class="record__metric mono">99.9% TRANSMISSION · 50.0/50.0 SPLIT</p>
-            <ul class="record__tags mono">
-              <li>PYTHON</li><li>MEEP FDTD</li><li>NLOPT</li><li>NUMPY</li>
-            </ul>
-          </div>
-          <figure class="record__fig" aria-hidden="true">
-            <svg viewBox="0 0 200 140" fill="none" stroke="currentColor" stroke-width="1">
-              <path d="M10 70 H60 C90 70 90 45 120 45 H190"/>
-              <path d="M60 70 C90 70 90 95 120 95 H190"/>
-              <path d="M10 64 H58 M10 76 H58"/>
-              <path d="M125 39 H185 M125 51 H185 M125 89 H185 M125 101 H185" stroke-dasharray="2 3"/>
-              <circle cx="60" cy="70" r="26" stroke-dasharray="3 3"/>
-            </svg>
-          </figure>
-        </article></li>
-
-        <!-- 03 RECYCLA -->
-        <li><article class="record" data-domains="ml hardware software" data-reveal>
-          <span class="record__numeral" aria-hidden="true">03</span>
-          <div class="record__body">
-            <p class="record__meta mono">2025 — 2026 · DEPLOYED PROTOTYPE</p>
-            <h3 class="record__title"><a href="https://github.com/robie1337/Recycla" class="record__link">Recycla — waste sorting, camera to servo</a></h3>
-            <p class="record__problem">Recycling fails at the bin, where people guess. A camera doesn't have to.</p>
-            <p class="record__desc">An end-to-end AI sorting system: a MobileNetV2 transfer-learning model
-              trained across 5 material classes (~5,000 images) in TensorFlow/Keras, integrated with
-              servo-actuated Raspberry Pi hardware that physically routes each item, plus a public web
-              platform with real-time classification feedback. Trained the model, built the
-              model-to-hardware integration, shipped the site.</p>
-            <p class="record__metric mono">5 CLASSES · ~5,000 IMAGES</p>
-            <ul class="record__tags mono">
-              <li>TENSORFLOW</li><li>KERAS</li><li>RASPBERRY PI</li><li>REACT</li>
-            </ul>
-            <ul class="record__links mono">
-              <li><a href="https://github.com/robie1337/Recycla">GITHUB&nbsp;↗</a></li>
-            </ul>
-          </div>
-          <figure class="record__fig" aria-hidden="true">
-            <svg viewBox="0 0 200 140" fill="none" stroke="currentColor" stroke-width="1">
-              <rect x="20" y="20" width="44" height="32"/>
-              <circle cx="42" cy="36" r="9"/>
-              <path d="M42 52 V78 M42 78 H100" stroke-dasharray="3 3"/>
-              <path d="M100 78 L130 58 M100 78 L130 78 M100 78 L130 98"/>
-              <rect x="134" y="48" width="26" height="18"/><rect x="134" y="70" width="26" height="18"/><rect x="134" y="92" width="26" height="18"/>
-            </svg>
-          </figure>
-        </article></li>
-
-        <!-- 04 WORKDAY -->
-        <li><article class="record" data-domains="software" data-reveal>
-          <span class="record__numeral" aria-hidden="true">04</span>
-          <div class="record__body">
-            <p class="record__meta mono">2025 · SHIPPED</p>
-            <h3 class="record__title"><a href="https://github.com/robie1337" class="record__link">UBC Workday → Google Calendar, one click</a></h3>
-            <p class="record__problem">Every term, thousands of students re-type their timetable by hand.</p>
-            <p class="record__desc">A Chrome extension (Manifest V3) that exports UBC course schedules from
-              Workday straight into Google Calendar. Engineered the calendar integration end-to-end:
-              the OAuth2 authorization flow, Google Calendar API event creation, Workday course parsing,
-              and chrome.storage state management inside the service-worker pipeline.</p>
-            <p class="record__metric mono">OAUTH2 → CALENDAR API, END-TO-END</p>
-            <ul class="record__tags mono">
-              <li>JAVASCRIPT</li><li>CHROME MV3</li><li>OAUTH2</li>
-            </ul>
-          </div>
-          <figure class="record__fig" aria-hidden="true">
-            <svg viewBox="0 0 200 140" fill="none" stroke="currentColor" stroke-width="1">
-              <rect x="15" y="30" width="70" height="80"/>
-              <path d="M15 46 H85 M25 60 H75 M25 72 H75 M25 84 H60"/>
-              <path d="M92 70 H116 M110 64 L116 70 L110 76"/>
-              <rect x="122" y="30" width="64" height="80"/>
-              <path d="M122 46 H186"/>
-              <path d="M138 30 V22 M170 30 V22"/>
-              <rect x="132" y="56" width="12" height="10" fill="currentColor" stroke="none"/>
-              <rect x="152" y="76" width="12" height="10" fill="currentColor" stroke="none"/>
-            </svg>
-          </figure>
-        </article></li>
-      </ol>
-
-      <h3 class="archive__title mono" data-reveal>MORE PROJECTS</h3>
-      <ul class="archive" data-reveal>
-        <li class="archive__row" data-domains="ml hardware">
-          <span class="mono archive__id">2026</span>
-          <span class="archive__name">Autodetection recycling bin — PyTorch classifier, wireless control to 10&nbsp;m, Raspberry Pi deploy</span>
-          <span class="mono archive__tags">PYTORCH · PI · GIT</span>
-        </li>
-        <li class="archive__row" data-domains="hardware">
-          <span class="mono archive__id">2025</span>
-          <span class="archive__name">The Lemon Cruiser — Arduino RC vehicle, closed-loop control, 10&nbsp;m radio link</span>
-          <span class="mono archive__tags">C++ · ARDUINO</span>
-        </li>
-        <li class="archive__row" data-domains="software">
-          <span class="mono archive__id">2026</span>
-          <span class="archive__name">UBCO Steel Bridge team website — semantic HTML/CSS, in production
-            <a class="archive__link mono" href="https://robie1337.github.io/ubco-steelbridge-website/">LIVE&nbsp;↗</a>
-            <a class="archive__link mono" href="https://github.com/robie1337/ubco-steelbridge-website">REPO&nbsp;↗</a></span>
-          <span class="mono archive__tags">HTML · CSS3</span>
-        </li>
-        <li class="archive__row" data-domains="hardware">
-          <span class="mono archive__id">2024</span>
-          <span class="archive__name">Aspirin hydrolysis kinetics — Beer–Lambert calibration workflow, pH 2–12 at 55&nbsp;°C</span>
-          <span class="mono archive__tags">VERNIER · COLORIMETRY</span>
-        </li>
-      </ul>
-    </section>
-
-    <hr class="rule" aria-hidden="true">
-
-    <!-- ───────────────────────── §02 RESEARCH ───────────────────────── -->
-    <section class="section" id="research" aria-labelledby="research-title">
-      <header class="section__head">
-        <span class="section__index" aria-hidden="true">02</span>
-        <h2 id="research-title">Research &amp; <em>experience</em></h2>
-      </header>
-
-      <article class="research" data-reveal>
-        <div class="research__body">
-          <p class="record__meta mono">UBC FACULTY OF APPLIED SCIENCE · MAY 2026 — PRESENT</p>
-          <h3 class="record__title">Undergraduate Research Assistant — quantum networking</h3>
-          <p class="record__desc">Researching quantum networking and next-generation communications
-            protocols within an industry-partnered national telecom infrastructure initiative.
-            Building a custom Python simulator that models quantum-network performance and finds
-            optimal quantum-repeater placement across long-distance fiber links.</p>
-          <ul class="record__tags mono">
-            <li>PYTHON</li><li>QUANTUM NETWORKS</li><li>SIMULATION</li><li>FIBER OPTICS</li>
-          </ul>
-        </div>
-        <p class="stamp stamp--award mono" role="note">INTERNATIONAL UG STUDENT<br>RESEARCH AWARD · $10,000</p>
-      </article>
-
-      <ul class="xp" data-reveal>
-        <li class="xp__row">
-          <span class="mono xp__dates">NOV 2025 — PRESENT</span>
-          <div>
-            <h3 class="xp__role">Avionics Subteam — UBCO Aerospace &amp; Rocketry Club</h3>
-            <p class="xp__desc">ESP32 + LoRa rocket telemetry for ground and flight data; breadboard
-              validation of sensor signal paths and power routing, feeding a custom PCB design.</p>
-          </div>
-          <span class="mono xp__tags">ESP32 · LORA · PCB</span>
-        </li>
-        <li class="xp__row">
-          <span class="mono xp__dates">MAY — JUL 2025</span>
-          <div>
-            <h3 class="xp__role">Electrical &amp; Power Engineering Intern — Al-Nisf Electrical Co.</h3>
-            <p class="xp__desc">Commercial power-distribution design in AutoCAD; on-site verification of
-              wiring and switchboard installations against engineering and safety standards.</p>
-          </div>
-          <span class="mono xp__tags">AUTOCAD · FIELD QA</span>
-        </li>
-      </ul>
-    </section>
-
-    <hr class="rule" aria-hidden="true">
-
-    <!-- ───────────────────────── §03 ABOUT ───────────────────────── -->
-    <section class="section" id="about" aria-labelledby="about-title">
-      <header class="section__head">
-        <span class="section__index" aria-hidden="true">03</span>
-        <h2 id="about-title">About</h2>
-      </header>
-
-      <div class="about" data-reveal>
-        <p class="about__text">I'm a third-year electrical engineering student at UBC, and most of my
-          projects land where hardware meets light. This year that meant inverse-designing photonic
-          devices with adjoint FDTD, teaching a $15 FPGA to read handwritten digits, and a
-          quantum-networking research post that came with an international research award. I like
-          owning the whole stack: train the model, write the Verilog, solder the headers, ship the site.</p>
-
-        <dl class="skills">
-          <div class="skills__group">
-            <dt class="mono">HDL &amp; HARDWARE</dt>
-            <dd class="mono">VERILOG · YOSYS/NEXTPNR · KICAD · ESP32 · ARDUINO · RASPBERRY PI · OSCILLOSCOPE</dd>
-          </div>
-          <div class="skills__group">
-            <dt class="mono">MACHINE LEARNING</dt>
-            <dd class="mono">TENSORFLOW · KERAS · PYTORCH · NUMPY · OPENCV</dd>
-          </div>
-          <div class="skills__group">
-            <dt class="mono">SIMULATION</dt>
-            <dd class="mono">MEEP FDTD · ADJOINT METHODS · MATLAB</dd>
-          </div>
-          <div class="skills__group">
-            <dt class="mono">SOFTWARE</dt>
-            <dd class="mono">PYTHON · C/C++ · JAVASCRIPT/TS · REACT · SUPABASE · POSTGRESQL · GIT · LINUX · BASH</dd>
-          </div>
-        </dl>
+  <section class="section" id="duplexer" aria-labelledby="duplexer-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="duplexer-h">Photonic duplexer</h2>
+        <p>It's a silicon device, 3 µm on a side, that sends 1550 nm light down one waveguide and 1310 nm light down the other. I wrote an adjoint optimiser around MEEP to find its shape.</p>
       </div>
-    </section>
-  </main>
-
-  <!-- ───────────────────────── CONTACT / COLOPHON ───────────────────────── -->
-  <footer class="colophon" id="contact">
-    <div class="colophon__inner">
-      <h2 class="colophon__title">Let's <em>talk</em>.</h2>
-      <p class="colophon__sub">Open to Fall 2026 co-op roles in hardware, photonics, ML, and software.
-        Email gets the fastest response.</p>
-      <ul class="linkrow linkrow--ink mono">
-        <li><a href="mailto:mahmoudrabie2006216@gmail.com?subject=Co-op%20Inquiry%20%E2%80%94%20REF%3A%20MR-2026">EMAIL&nbsp;ME</a></li>
-        <li><a href="https://github.com/robie1337" rel="me">GITHUB&nbsp;↗</a></li>
-        <li><a href="https://www.linkedin.com/in/mahmoudrabie21" rel="me">LINKEDIN&nbsp;↗</a></li>
-        <li><a href="Rabie_Mahmoud_Resume.pdf">RESUME.PDF&nbsp;↓</a></li>
-      </ul>
-      <div class="colophon__notes mono">
-        <p>DESIGNED &amp; BUILT BY MAHMOUD RABIE · © 2026</p>
+      <div class="grid split fill">
+        <div class="span-5 spec">
+          <ul class="rows rows--spec">
+            <li><span class="rows__name">Design area</span><span class="rows__value">3 × 3 µm, 3,600 pixels</span></li>
+            <li><span class="rows__name">1550 nm to the top port</span><span class="rows__value"><span class="key key--a"></span>78.0%</span></li>
+            <li><span class="rows__name">1310 nm to the bottom port</span><span class="rows__value"><span class="key key--b"></span>78.8%</span></li>
+            <li class="phone-cut"><span class="rows__name">Insertion loss</span><span class="rows__value">1.08 and 1.04 dB</span></li>
+            <li class="phone-cut"><span class="rows__name">Crosstalk</span><span class="rows__value">−16.9 and −17.6 dB</span></li>
+            <li class="phone-cut"><span class="rows__name">Smallest feature</span><span class="rows__value">0.12 µm</span></li>
+            <li class="phone-cut"><span class="rows__name">Simulation</span><span class="rows__value">2D FDTD, 60 pixels per µm</span></li>
+          </ul>
+          <a class="link" href="projects/photonic-duplexer/">Read the design notes</a>
+        </div>
+        <figure class="span-7 start-6 frame plate plate--photo">
+          <img src="img/duplexer/routes.webp" srcset="img/duplexer/routes-800.webp 800w, img/duplexer/routes.webp 1500w" sizes="(max-width: 639px) calc(100vw - 48px), (max-width: 1023px) calc(100vw - 96px), 50vw" alt="Simulated light in the duplexer: 1550 nm, in orange, leaves through the top waveguide and 1310 nm, in blue, through the bottom one" width="1500" height="1200" loading="lazy">
+        </figure>
       </div>
     </div>
-  </footer>
+  </section>
 
-  <script src="script.js" defer></script>
+  <section class="section" id="projects" aria-labelledby="projects-h">
+    <div class="wrap">
+      <div class="group">
+        <div class="section-head">
+        <h2 id="projects-h">Projects</h2>
+      </div>
+        <ol class="ledger">
+        <li>
+          <span class="ledger__name"><a href="projects/fpga-digit-recogniser/">FPGA digit recogniser</a><small>Personal build</small></span>
+          <p class="ledger__text">An INT8 neural network in Verilog on a Tang Nano 9K. It reads a digit in 236 µs and agrees bit for bit with TensorFlow Lite.</p>
+          <span class="ledger__when">2026</span>
+        </li>
+        <li>
+          <span class="ledger__name"><a href="projects/photonic-duplexer/">Photonic duplexer</a><small>Personal build</small></span>
+          <p class="ledger__text">An inverse-designed silicon device that splits 1310 nm from 1550 nm, from an adjoint optimiser I wrote around MEEP.</p>
+          <span class="ledger__when">2026</span>
+        </li>
+        <li>
+          <span class="ledger__name">AUV hydrophone system<small>Okanagan Marine Robotics</small></span>
+          <p class="ledger__text">The second revision of a four-channel hydrophone board. I redesigned its bandpass as four stages on one quad op amp per channel: 18.5 to 48 kHz, channels within 0.18 µs of each other in simulation.</p>
+          <span class="ledger__when status">In progress</span>
+        </li>
+        </ol>
+      </div>
+      <div class="group">
+        <ol class="ledger" start="4">
+        <li>
+          <span class="ledger__name"><a href="https://github.com/robie1337/Recycla">Recycla</a><small>Team build</small></span>
+          <p class="ledger__text">A bin that photographs each item, classifies it into one of five classes with MobileNetV2 on a Raspberry Pi 4 and sorts it with two servos. I built the hardware and the integration.</p>
+          <span class="ledger__when">2025–26</span>
+        </li>
+        <li>
+          <span class="ledger__name">Workday to Google Calendar<small>Chrome extension</small></span>
+          <p class="ledger__text">Copies a Workday course schedule into Google Calendar, with OAuth2 and the Calendar API in a Manifest V3 extension.</p>
+          <span class="ledger__when">2025</span>
+        </li>
+        <li>
+          <span class="ledger__name"><a href="https://www.ubcosteelbridge.ca">UBCO Steel Bridge website</a><small>Team website</small></span>
+          <p class="ledger__text">The steel bridge team's public website, written as a static site with its sponsor and team pages.</p>
+          <span class="ledger__when">2026</span>
+        </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="research" aria-labelledby="research-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="research-h">Quantum repeater placement</h2>
+        <p>I've been working with Dr. Chen Feng at UBC on where quantum repeaters should go in a fibre network between nine Canadian cities.</p>
+      </div>
+      <div class="grid split fill">
+        <div class="span-5 spec">
+          <ul class="rows rows--spec">
+            <li><span class="rows__name">Network</span><span class="rows__value">9 cities, 4,810 km of fibre</span></li>
+            <li class="phone-cut"><span class="rows__name">Candidate sites</span><span class="rows__value">53, one every 80 km</span></li>
+            <li><span class="rows__name">Hardware</span><span class="rows__value">Silicon T centres, 1326 nm</span></li>
+            <li><span class="rows__name">Model</span><span class="rows__value">Mixed-integer program, HiGHS</span></li>
+            <li class="phone-cut"><span class="rows__name">Sensitivity study</span><span class="rows__value">6,144 solves, Sobol indices</span></li>
+            <li class="phone-cut"><span class="rows__name">Funding</span><span class="rows__value">$10,000 research award</span></li>
+            <li class="phone-cut"><span class="rows__name">Report</span><span class="rows__value">26 pages, November 2026</span></li>
+          </ul>
+          <a class="link" href="research/">Read the research summary</a>
+        </div>
+        <figure class="span-7 start-6 frame plate plate--paper">
+          <img src="img/research/network-plan.webp" srcset="img/research/network-plan-800.webp 800w, img/research/network-plan.webp 1600w" sizes="(max-width: 639px) calc(100vw - 48px), (max-width: 1023px) calc(100vw - 96px), 50vw" alt="Map of the nine-city Canadian fibre network with the repeater sites the model selected" width="1600" height="920" loading="lazy">
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="experience" aria-labelledby="experience-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="experience-h">Work experience</h2>
+      </div>
+      <!-- one time scale from May 2025, the first role, to Aug 2027 (28 months): each bar starts at its month (--m) and runs its months (--len); its words start at the same month (grid column = month + 1) -->
+      <div class="timeline fill">
+        <div class="timeline__track" role="img" aria-label="Timeline from 2025 to 2027: Al-Nisf Electrical Company from May to July 2025, UBC from May 2026 to now, EPE Consulting from January to May 2027">
+          <span class="timeline__year" style="--m: 0">2025</span>
+          <span class="timeline__year" style="--m: 8">2026</span>
+          <span class="timeline__year" style="--m: 20">2027</span>
+          <!-- the bars are one drawing: each starts at its role's month and runs its months, x = m / 28 and width = len / 28 (Al-Nisf 0 and 3, UBC 12 and 8, EPE 20 and 5); rows of one bar plus 0.4 of a bar between them -->
+          <svg class="timeline__lanes" aria-hidden="true" focusable="false">
+            <rect class="timeline__bar" x="0%" y="0%" width="10.714%" height="26.316%"/>
+            <rect class="timeline__bar" x="42.857%" y="36.842%" width="28.571%" height="26.316%"/>
+            <rect class="timeline__bar" x="71.429%" y="73.684%" width="17.857%" height="26.316%"/>
+            <text class="timeline__label" x="0%" dx="12" y="13.158%">Al-Nisf</text>
+            <text class="timeline__label" x="42.857%" dx="12" y="50%">UBC</text>
+            <text class="timeline__label" x="71.429%" dx="12" y="86.842%">EPE</text>
+          </svg>
+        </div>
+        <ol class="timeline__list">
+          <li class="tl" style="grid-column: 1 / span 12; --len: 3">
+            <p class="tl__when">May to Jul 2025</p>
+            <h3 class="tl__role">Electrical and power engineering intern</h3>
+            <p class="tl__org">Al-Nisf Electrical Company</p>
+            <p class="tl__text">Drew power distribution for commercial buildings in AutoCAD and joined site inspections of wiring and switchboards.</p>
+          </li>
+          <li class="tl" style="grid-column: 13 / span 8; --len: 8">
+            <p class="tl__when">May 2026 to now</p>
+            <h3 class="tl__role">Undergraduate research assistant</h3>
+            <p class="tl__org">UBC School of Engineering</p>
+            <p class="tl__text">Reproduced a published repeater placement model, then moved it to T centre hardware. The code has 328 tests.</p>
+          </li>
+          <li class="tl" style="grid-column: 21 / span 8; --len: 5">
+            <p class="tl__when">Jan to May 2027</p>
+            <h3 class="tl__role">Power systems engineering intern</h3>
+            <p class="tl__org">EPE Consulting, transmission planning</p>
+            <p class="tl__text">Steady-state, short-circuit and transient stability studies for PJM and MISO in PSS/E, ASPEN OneLiner and DSATools.</p>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="teams" aria-labelledby="teams-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="teams-h">Design teams</h2>
+      </div>
+      <div class="grid split fill">
+        <div class="span-5">
+          <ol class="ledger ledger--stack">
+            <li>
+              <span class="ledger__name">Electrical team member<small>Okanagan Marine Robotics</small></span>
+              <span class="ledger__when">2026 to now</span>
+              <p class="ledger__text">Bench-tested the first hydrophone board and analysed its preamp: about 34 dB from 166 Hz to 119 kHz.</p>
+            </li>
+            <li>
+              <span class="ledger__name">Sponsorship lead<small>UBCO Steel Bridge</small></span>
+              <span class="ledger__when">Jan 2026 to now</span>
+              <p class="ledger__text">Wrote the nine-page 2026/27 sponsorship package and run outreach to about 80 companies for a 75-member team.</p>
+            </li>
+            <li>
+              <span class="ledger__name">Avionics member<small>UBCO Aerospace and Rocketry</small></span>
+              <span class="ledger__when">Nov 2025 to now</span>
+              <p class="ledger__text">An ESP32 flight computer in C++ with LoRa telemetry, tested on a breadboard before its custom PCB.</p>
+            </li>
+          </ol>
+        </div>
+        <figure class="span-7 start-6 frame plate plate--photo">
+          <img src="img/teams/steel-bridge.webp" srcset="img/teams/steel-bridge-800.webp 800w, img/teams/steel-bridge.webp 1600w" sizes="(max-width: 639px) calc(100vw - 48px), (max-width: 1023px) calc(100vw - 96px), 50vw" alt="The steel bridge team in hard hats assembling its bridge on the arena floor at the national competition" width="1600" height="1200" loading="lazy">
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="about" aria-labelledby="about-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="about-h">About me</h2>
+        <p>I'm looking for co-op roles in digital hardware, photonics or power systems. When I build hardware I usually write a model of it too, so I have something to test it against.</p>
+      </div>
+      <div class="grid split fill">
+        <div class="span-5 spec">
+          <ul class="rows rows--spec">
+            <li><span class="rows__name">Digital design</span><span class="rows__value">Verilog, Yosys, nextpnr, cocotb</span></li>
+            <li><span class="rows__name">Boards</span><span class="rows__value">Altium, KiCad, LTspice</span></li>
+            <li class="phone-cut"><span class="rows__name">Simulation</span><span class="rows__value">MEEP, MATLAB</span></li>
+            <li class="phone-cut"><span class="rows__name">Embedded</span><span class="rows__value">ESP32, Raspberry Pi, Arduino</span></li>
+            <li><span class="rows__name">Software</span><span class="rows__value">Python, C, C++, JavaScript</span></li>
+            <li class="phone-cut"><span class="rows__name">Machine learning</span><span class="rows__value">TensorFlow, PyTorch, OpenCV</span></li>
+            <li class="phone-cut"><span class="rows__name">Optimisation</span><span class="rows__value">HiGHS, Gurobi, SALib</span></li>
+          </ul>
+        </div>
+        <figure class="span-7 start-6 develop" data-moment="picture-develops"><img src="img/mahmoud.webp" alt="Portrait of Mahmoud Rabie in a dark suit and red tie" width="620" height="686" loading="lazy"></figure>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing footer--dark ground-inverse" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--type">
+      <div class="section-head">
+        <h2 id="close-h">Read my resume</h2>
+      </div>
+      <a class="btn btn--primary btn--xl btn--wide" href="Rabie_Mahmoud_Resume.pdf">Resume<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="#top"><span class="mark" data-mark="stack" aria-hidden="true"></span>Mahmoud Rabie</a>
+          <p class="footer__lede">Electrical engineering at UBC.</p>
+        </div>
+        <div class="span-2 footer__col"><h3>Projects</h3><ul><li><a href="projects/fpga-digit-recogniser/">FPGA</a></li><li><a href="projects/photonic-duplexer/">Duplexer</a></li><li><a href="#projects">All projects</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Research</h3><ul><li><a href="research/">Summary</a></li><li><a href="files/quantum-repeater-placement-report.pdf">Report, PDF</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>About</h3><ul><li><a href="#experience">Work experience</a></li><li><a href="#teams">Design teams</a></li><li><a href="#about">About me</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Contact</h3><ul><li><a href="mailto:mahmoudrabie2006216@gmail.com">Email</a></li><li><a href="https://github.com/robie1337">GitHub</a></li><li><a href="https://www.linkedin.com/in/mahmoudrabie21">LinkedIn</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 Mahmoud Rabie</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+<script type="module" src="js/charts.js"></script>
 </body>
 </html>

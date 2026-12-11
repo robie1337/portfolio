@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en" data-type="service" data-radius="sharp" data-buttons="solid" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Photonic duplexer: an inverse-designed silicon device for 1310 and 1550 nm</title>
+<meta name="description" content="A 3 × 3 µm silicon duplexer designed with an adjoint optimiser written on top of MEEP. It reaches 78.0% and 78.8% transmission with about −17 dB crosstalk, graded on a finer grid than it was optimised on.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Photonic duplexer: an inverse-designed silicon device for 1310 and 1550 nm">
+<meta property="og:description" content="A 3 × 3 µm silicon duplexer with 78.0% and 78.8% transmission and about −17 dB crosstalk in 2D simulation.">
+<meta property="og:image" content="https://robie1337.github.io/portfolio/projects/photonic-duplexer/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#ffffff">
+<meta name="site-kind" content="other">
+<meta name="page-type" content="service">
+<link rel="preload" href="../../fonts/ibm-plex-sans-100-700-normal-latin-924cb912.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../css/fonts.css">
+<link rel="stylesheet" href="../../assets/system.css">
+<link rel="stylesheet" href="../../assets/motion/motion.css">
+<link rel="stylesheet" href="../../assets/layout/layout.css">
+<link rel="stylesheet" href="../../css/site.css">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="../../assets/moments/moments.js">
+<link rel="modulepreload" href="../../assets/moments/lib.js">
+<link rel="modulepreload" href="../../assets/moments/word-highlight/moment.js">
+</head>
+<body>
+<!-- kind: service. The photonics project page on the home page's deal (brand palette, plex, sharp, solid
+     buttons, mark stack, footer-dark, close-type). Hero: board A's datasheet front page beside the
+     simulated light in the device. Moment: word-highlight, the line about grading on a finer grid. -->
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="../../"><span class="mark" data-mark="stack" aria-hidden="true"></span>Mahmoud Rabie</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="../../#projects">Projects</a></div>
+      <div class="nav__item"><a class="nav__link" href="../../research/">Research</a></div>
+      <div class="nav__item"><a class="nav__link" href="../../#experience">Experience</a></div>
+      <div class="nav__item"><a class="nav__link" href="../../#about">About</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="../../Rabie_Mahmoud_Resume.pdf">Resume</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero hero-sheet" data-enter aria-labelledby="hero-h">
+    <div class="wrap">
+      <div class="hero-text">
+        <h1 id="hero-h">Photonic duplexer</h1>
+        <div class="grid hero-split">
+          <div class="hero-copy span-5">
+            <p class="hero__lead">A 3 × 3 µm silicon device that sends 1550 nm light down one waveguide and 1310 nm light down the other.<span class="lead__more"> I found its shape with an adjoint optimiser I wrote on top of MEEP, then checked the result on a finer grid than the one it was designed on.</span></p>
+            <div class="btn-row">
+              <a class="btn btn--primary" href="../../Rabie_Mahmoud_Resume.pdf">Resume<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+              <a class="btn btn--secondary" href="mailto:mahmoudrabie2006216@gmail.com">Email me</a>
+            </div>
+            <div class="spec">
+              <ul class="rows rows--spec">
+                <li class="more"><span class="rows__name">Design area</span><span class="rows__value">3 × 3 µm, 3,600 pixels</span></li>
+                <li><span class="rows__name">1550 nm to the top port</span><span class="rows__value"><span class="key key--a"></span>78.0%</span></li>
+                <li><span class="rows__name">1310 nm to the bottom port</span><span class="rows__value"><span class="key key--b"></span>78.8%</span></li>
+                <li><span class="rows__name">Crosstalk</span><span class="rows__value">−16.9 and −17.6 dB</span></li>
+                <li class="more"><span class="rows__name">Smallest feature</span><span class="rows__value">about 0.12 µm</span></li>
+                <li><span class="rows__name">Simulation</span><span class="rows__value">2D FDTD in MEEP</span></li>
+                <li><span class="rows__name">Status</span><span class="rows__value status">Simulated, not fabricated</span></li>
+              </ul>
+            </div>
+          </div>
+          <figure class="hero-visual span-7 start-6 frame plate plate--photo">
+            <img src="../../img/duplexer/routes.webp" srcset="../../img/duplexer/routes-800.webp 800w, ../../img/duplexer/routes.webp 1500w" sizes="(max-width: 639px) calc(100vw - 48px), (max-width: 1023px) calc(100vw - 96px), 50vw" alt="Simulated light in the duplexer: 1550 nm, in orange, leaves through the top waveguide and 1310 nm, in blue, through the bottom one" width="1500" height="1200" fetchpriority="high">
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="method" aria-labelledby="method-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="method-h">Adjoint optimisation</h2>
+        <p>Each iteration runs two simulations, one forward and one adjoint, and together they give the gradient for all 3,600 pixels at once. Before the first real run I checked every gradient path against finite differences.</p>
+      </div>
+      <div class="grid split fill">
+        <div class="span-5 spec">
+          <ul class="rows rows--spec">
+            <li><span class="rows__name">Pixels</span><span class="rows__value">3,600, on a 60 × 60 grid</span></li>
+            <li><span class="rows__name">Objective</span><span class="rows__value">power at the right port, both bands</span></li>
+            <li><span class="rows__name">Optimiser</span><span class="rows__value">nlopt MMA, gradients by autograd</span></li>
+            <li><span class="rows__name">Gradient check</span><span class="rows__value">finite differences, within 1%</span></li>
+            <li><span class="rows__name">Bugs it caught</span><span class="rows__value">2, both before a run</span></li>
+            <li><span class="rows__name">Minimum feature</span><span class="rows__value">0.12 µm conic filter</span></li>
+            <li><span class="rows__name">To two materials</span><span class="rows__value">tanh projection, β 8, 32, 128</span></li>
+          </ul>
+        </div>
+        <figure class="span-7 start-6 frame plate plate--paper">
+          <img src="../../img/duplexer/design-pair.webp" srcset="../../img/duplexer/design-pair-800.webp 800w, ../../img/duplexer/design-pair.webp 1600w" sizes="(max-width: 639px) calc(100vw - 48px), (max-width: 1023px) calc(100vw - 96px), 50vw" alt="Left, the grey optimum of the first run; right, the binary design after the filter and projection, its input waveguide at the left and two outputs at the right" width="1600" height="700" loading="lazy">
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="spectrum" aria-labelledby="spectrum-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="spectrum-h">Transmission spectrum</h2>
+        <p>I simulated both output ports from 1250 to 1650 nm at 60 pixels per µm. <a class="link" href="../../files/duplexer-spectrum.csv" download>Download the spectrum (CSV)</a></p>
+      </div>
+      <div class="fill">
+<!-- chart:spectrum -->
+<div class="chart chart--spectrum" data-chart="line" data-x0="1250" data-x1="1650">
+  <ul class="chart__legend"><li><span class="key key--a"></span>Top port, 1550 nm channel</li><li><span class="key key--b"></span>Bottom port, 1310 nm channel</li></ul>
+  <div class="chart__box">
+    <div class="chart__y" aria-hidden="true"><span style="top:0%">100%</span><span style="top:25%">75%</span><span style="top:50%">50%</span><span style="top:75%">25%</span><span style="top:100%">0%</span></div>
+    <div class="chart__plot" role="img" aria-label="Transmission from 1250 to 1650 nm. The top port peaks at 78.0% at 1550 nm while the bottom port carries 2.0% there; the bottom port peaks at 78.8% at 1310 nm.">
+      <svg viewBox="0 0 400 100" preserveAspectRatio="none" aria-hidden="true"><line class="grid-line" x1="0" x2="400" y1="100" y2="100"/><line class="grid-line" x1="0" x2="400" y1="75" y2="75"/><line class="grid-line" x1="0" x2="400" y1="50" y2="50"/><line class="grid-line" x1="0" x2="400" y1="25" y2="25"/><line class="grid-line" x1="0" x2="400" y1="0" y2="0"/><line class="ref-line" x1="60" x2="60" y1="0" y2="100"/><line class="ref-line" x1="300" x2="300" y1="0" y2="100"/><path class="series series--b" d="M0.0,68.6L2.5,67.5L5.1,65.9L7.6,63.6L10.2,60.8L12.8,57.9L15.3,54.8L17.9,51.6L20.5,48.1L23.1,44.2L25.8,40.2L28.4,36.4L31.1,32.7L33.7,29.3L36.4,26.1L39.1,23.1L41.8,20.5L44.5,18.4L47.2,16.8L49.9,16.0L52.6,16.0L55.4,16.9L58.1,18.6L60.9,21.2L63.7,24.5L66.5,28.5L69.3,32.9L72.1,37.7L74.9,42.8L77.8,48.0L80.6,53.2L83.5,58.4L86.4,63.4L89.3,68.3L92.2,72.8L95.1,76.7L98.0,79.6L101.0,81.5L103.9,82.9L106.9,84.7L109.9,87.5L112.9,90.8L115.9,93.2L118.9,93.9L122.0,92.9L125.0,90.8L128.1,88.3L131.1,86.0L134.2,84.1L137.3,83.0L140.4,82.7L143.6,83.2L146.7,84.3L149.9,85.8L153.1,87.4L156.3,88.8L159.5,90.2L162.7,91.6L165.9,92.9L169.2,94.1L172.4,94.9L175.7,95.3L179.0,95.3L182.3,95.1L185.6,94.8L189.0,94.5L192.3,94.3L195.7,94.2L199.1,94.2L202.5,94.3L205.9,94.6L209.3,94.9L212.8,95.3L216.2,95.6L219.7,95.7L223.2,95.6L226.7,95.4L230.3,95.0L233.8,94.7L237.4,94.3L241.0,93.9L244.6,93.7L248.2,93.9L251.8,94.4L255.5,95.1L259.1,95.9L262.8,96.6L266.5,97.2L270.3,97.6L274.0,98.0L277.8,98.3L281.6,98.4L285.4,98.5L289.2,98.5L293.0,98.4L296.9,98.3L300.8,98.0L304.6,97.6L308.6,97.1L312.5,96.5L316.5,95.9L320.4,95.3L324.4,94.7L328.4,94.2L332.5,93.6L336.5,93.1L340.6,92.5L344.7,92.0L348.8,91.5L353.0,91.1L357.1,90.8L361.3,90.7L365.5,90.9L369.8,91.5L374.0,92.4L378.3,93.6L382.6,94.6L386.9,95.4L391.2,96.1L395.6,96.6L400.0,97.1"/><path class="series series--a" d="M0.0,99.5L2.5,99.3L5.1,99.1L7.6,98.8L10.2,98.5L12.8,98.3L15.3,98.2L17.9,98.2L20.5,98.2L23.1,98.3L25.8,98.3L28.4,98.4L31.1,98.4L33.7,98.4L36.4,98.4L39.1,98.5L41.8,98.5L44.5,98.6L47.2,98.6L49.9,98.6L52.6,98.6L55.4,98.5L58.1,98.4L60.9,98.3L63.7,98.1L66.5,97.8L69.3,97.5L72.1,97.0L74.9,96.5L77.8,95.7L80.6,94.7L83.5,93.6L86.4,92.3L89.3,91.1L92.2,90.2L95.1,89.8L98.0,90.3L101.0,91.5L103.9,93.1L106.9,94.0L109.9,93.2L112.9,90.5L115.9,86.8L118.9,82.8L122.0,79.1L125.0,76.1L128.1,74.3L131.1,73.6L134.2,74.1L137.3,75.5L140.4,77.7L143.6,80.1L146.7,82.6L149.9,84.9L153.1,86.9L156.3,88.2L159.5,88.9L162.7,89.0L165.9,88.5L169.2,87.5L172.4,86.2L175.7,84.7L179.0,83.2L182.3,81.8L185.6,80.7L189.0,79.8L192.3,79.0L195.7,78.3L199.1,77.5L202.5,76.7L205.9,75.9L209.3,75.1L212.8,74.4L216.2,73.9L219.7,73.6L223.2,73.3L226.7,73.0L230.3,72.6L233.8,72.2L237.4,71.9L241.0,71.0L244.6,68.2L248.2,63.3L251.8,57.4L255.5,51.3L259.1,45.5L262.8,40.2L266.5,35.3L270.3,31.0L274.0,27.3L277.8,24.2L281.6,21.8L285.4,20.3L289.2,19.6L293.0,19.8L296.9,20.7L300.8,22.0L304.6,23.7L308.6,25.6L312.5,27.6L316.5,29.8L320.4,32.0L324.4,34.4L328.4,36.7L332.5,39.2L336.5,41.7L340.6,44.2L344.7,46.7L348.8,49.0L353.0,51.2L357.1,53.1L361.3,54.8L365.5,56.0L369.8,56.7L374.0,56.6L378.3,56.2L382.6,56.1L386.9,56.8L391.2,58.4L395.6,60.7L400.0,63.5"/></svg>
+      <span class="chart__dot" style="--k:var(--series-b);left:15.0%;top:21.2%"></span>
+      <span class="chart__dot" style="--k:var(--series-a);left:75.0%;top:22.0%"></span>
+      <span class="chart__tag" style="left:15.0%;top:21.2%;margin-top:-10px">78.8%</span>
+      <span class="chart__tag" style="left:75.0%;top:22.0%;margin-top:-10px">78.0%</span>
+      <span class="chart__hair" hidden></span><div class="tip" hidden></div>
+    </div>
+    <div class="chart__x" aria-hidden="true"><span style="left:0.0%">1250</span><span style="left:15.0%">1310</span><span style="left:37.5%">1400</span><span style="left:62.5%">1500</span><span style="left:75.0%">1550</span><span style="left:100.0%">1650 nm</span></div>
+  </div>
+  <script type="application/json" class="chart__data">{"x":[1250,1253,1255,1258,1260,1263,1265,1268,1271,1273,1276,1278,1281,1284,1286,1289,1292,1294,1297,1300,1303,1305,1308,1311,1314,1316,1319,1322,1325,1328,1331,1334,1336,1339,1342,1345,1348,1351,1354,1357,1360,1363,1366,1369,1372,1375,1378,1381,1384,1387,1390,1394,1397,1400,1403,1406,1409,1413,1416,1419,1422,1426,1429,1432,1436,1439,1442,1446,1449,1452,1456,1459,1463,1466,1470,1473,1477,1480,1484,1487,1491,1495,1498,1502,1505,1509,1513,1517,1520,1524,1528,1532,1535,1539,1543,1547,1551,1555,1559,1563,1566,1570,1574,1578,1582,1587,1591,1595,1599,1603,1607,1611,1616,1620,1624,1628,1633,1637,1641,1646,1650],"xs":" nm","s":[{"n":"Top port","v":[0.5,0.7,0.9,1.2,1.5,1.7,1.8,1.8,1.8,1.7,1.7,1.6,1.6,1.6,1.6,1.5,1.5,1.4,1.4,1.4,1.4,1.5,1.6,1.7,1.9,2.2,2.5,3,3.5,4.3,5.3,6.4,7.7,8.9,9.8,10.2,9.7,8.5,6.9,6,6.9,9.5,13.2,17.2,20.9,23.9,25.7,26.4,25.9,24.5,22.3,19.9,17.4,15.1,13.1,11.8,11.1,11,11.5,12.5,13.8,15.3,16.8,18.2,19.3,20.2,21,21.7,22.5,23.3,24.1,24.9,25.6,26.1,26.4,26.7,27,27.4,27.8,28.1,29,31.8,36.7,42.6,48.7,54.5,59.8,64.7,69,72.7,75.8,78.2,79.7,80.4,80.2,79.3,78,76.3,74.4,72.4,70.2,68,65.6,63.3,60.8,58.3,55.8,53.3,51,48.8,46.9,45.2,44,43.3,43.4,43.8,43.9,43.2,41.6,39.3,36.5],"u":"%"},{"n":"Bottom port","v":[31.4,32.5,34.1,36.4,39.2,42.1,45.2,48.4,51.9,55.8,59.8,63.6,67.3,70.7,73.9,76.9,79.5,81.6,83.2,84,84,83.1,81.4,78.8,75.5,71.5,67.1,62.3,57.2,52,46.8,41.6,36.6,31.7,27.2,23.3,20.4,18.5,17.1,15.3,12.5,9.2,6.8,6.1,7.1,9.2,11.7,14,15.9,17,17.3,16.8,15.7,14.2,12.6,11.2,9.8,8.4,7.1,5.9,5.1,4.7,4.7,4.9,5.2,5.5,5.7,5.8,5.8,5.7,5.4,5.1,4.7,4.4,4.3,4.4,4.6,5,5.3,5.7,6.1,6.3,6.1,5.6,4.9,4.1,3.4,2.8,2.4,2,1.7,1.6,1.5,1.5,1.6,1.7,2,2.4,2.9,3.5,4.1,4.7,5.3,5.8,6.4,6.9,7.5,8,8.5,8.9,9.2,9.3,9.1,8.5,7.6,6.4,5.4,4.6,3.9,3.4,2.9],"u":"%"}]}</script>
+</div>
+<!-- /chart:spectrum -->
+      </div>
+    </div>
+  </section>
+
+  <section class="section statement" id="grading" data-moment="word-highlight" aria-label="Grading on a finer grid">
+    <div class="wrap">
+      <p class="mo-wh__text">My first design scored 94.1% and 98.0% on the grid it was optimised on. At twice the resolution it dropped to 81.8% and 88.3%, so <strong>every number on this page is graded on a finer grid</strong>.</p>
+    </div>
+  </section>
+
+  <section class="section" id="ladder" aria-labelledby="ladder-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="ladder-h">Grading at higher resolution</h2>
+        <p>I optimised it at 20 pixels per µm, made it binary, polished it at 40 and graded it at 60. That last step cost it 3 to 6 points a channel, where the earlier designs lost 10 to 16.</p>
+      </div>
+      <div class="grid split fill">
+        <div class="span-5 spec">
+          <p class="spec__title">Against the published device</p>
+          <ul class="rows rows--spec">
+            <li><span class="rows__name">This design, 2D simulation</span><span class="rows__value">about 1 dB loss, −17 dB crosstalk</span></li>
+            <li><span class="rows__name">Piggott et al. 2015, fabricated</span><span class="rows__value">about 2 dB loss, −11 dB crosstalk</span></li>
+            <li class="phone-cut"><span class="rows__name">Footprint</span><span class="rows__value">3 µm against 2.8 µm</span></li>
+          </ul>
+          <p class="spec__note">Fabrication and 3D losses would cost mine at least another decibel, so all I'd claim is that the pipeline reproduces this kind of device in simulation.</p>
+        </div>
+        <figure class="span-7 start-6 chart-fig">
+<!-- chart:ladder -->
+<div class="dots" data-tips>
+  <ul class="chart__legend"><li><span class="key key--dot key--a"></span>1550 nm to the top port</li><li><span class="key key--dot key--b"></span>1310 nm to the bottom port</li></ul>
+  <ol class="dots__rows" role="img" aria-label="Transmission of the duplexer at each step, 1550 nm then 1310 nm: Grey design, graded at 20 px/µm, 94.1% and 98.0%; Grey design, graded at 40, 81.8% and 88.3%; Binary design, graded at 20, 80.6% and 88.1%; Binary design, graded at 40, 80.3% and 71.9%; Polished at 40, graded at 40, 80.9% and 84.7%; Final design, graded at 60, 78.0% and 78.8%."><li class="dots__row"><span class="dots__name">Grey design, graded at 20 px/µm</span><span class="dots__track"><span class="dots__span" style="left:80.3%;width:13.0%"></span><span class="dots__dot dots__dot--b" style="left:93.3%" data-tip="Grey design, graded at 20 px/µm: 1310 nm 98.0%"></span><span class="dots__dot dots__dot--a" style="left:80.3%" data-tip="Grey design, graded at 20 px/µm: 1550 nm 94.1%"></span></span><span class="dots__vals">94.1 · 98.0</span></li><li class="dots__row"><span class="dots__name">Grey design, graded at 40</span><span class="dots__track"><span class="dots__span" style="left:39.3%;width:21.7%"></span><span class="dots__dot dots__dot--b" style="left:61.0%" data-tip="Grey design, graded at 40: 1310 nm 88.3%"></span><span class="dots__dot dots__dot--a" style="left:39.3%" data-tip="Grey design, graded at 40: 1550 nm 81.8%"></span></span><span class="dots__vals">81.8 · 88.3</span></li><li class="dots__row"><span class="dots__name">Binary design, graded at 20</span><span class="dots__track"><span class="dots__span" style="left:35.3%;width:25.0%"></span><span class="dots__dot dots__dot--b" style="left:60.3%" data-tip="Binary design, graded at 20: 1310 nm 88.1%"></span><span class="dots__dot dots__dot--a" style="left:35.3%" data-tip="Binary design, graded at 20: 1550 nm 80.6%"></span></span><span class="dots__vals">80.6 · 88.1</span></li><li class="dots__row"><span class="dots__name">Binary design, graded at 40</span><span class="dots__track"><span class="dots__span" style="left:6.3%;width:28.0%"></span><span class="dots__dot dots__dot--b" style="left:6.3%" data-tip="Binary design, graded at 40: 1310 nm 71.9%"></span><span class="dots__dot dots__dot--a" style="left:34.3%" data-tip="Binary design, graded at 40: 1550 nm 80.3%"></span></span><span class="dots__vals">80.3 · 71.9</span></li><li class="dots__row"><span class="dots__name">Polished at 40, graded at 40</span><span class="dots__track"><span class="dots__span" style="left:36.3%;width:12.7%"></span><span class="dots__dot dots__dot--b" style="left:49.0%" data-tip="Polished at 40, graded at 40: 1310 nm 84.7%"></span><span class="dots__dot dots__dot--a" style="left:36.3%" data-tip="Polished at 40, graded at 40: 1550 nm 80.9%"></span></span><span class="dots__vals">80.9 · 84.7</span></li><li class="dots__row"><span class="dots__name">Final design, graded at 60</span><span class="dots__track"><span class="dots__span" style="left:26.7%;width:2.6%"></span><span class="dots__dot dots__dot--b" style="left:29.3%" data-tip="Final design, graded at 60: 1310 nm 78.8%"></span><span class="dots__dot dots__dot--a" style="left:26.7%" data-tip="Final design, graded at 60: 1550 nm 78.0%"></span></span><span class="dots__vals">78.0 · 78.8</span></li></ol>
+  <div class="dots__axis" aria-hidden="true"><span></span><span class="dots__ticks"><span style="left:0.0%">70%</span><span style="left:33.3%">80%</span><span style="left:66.7%">90%</span><span style="left:100.0%">100%</span></span><span></span></div>
+</div>
+<!-- /chart:ladder -->
+        </figure>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing footer--dark ground-inverse" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--type">
+      <div class="section-head">
+        <h2 id="close-h">Read my resume</h2>
+      </div>
+      <a class="btn btn--primary btn--xl btn--wide" href="../../Rabie_Mahmoud_Resume.pdf">Resume<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="../../"><span class="mark" data-mark="stack" aria-hidden="true"></span>Mahmoud Rabie</a>
+          <p class="footer__lede">Electrical engineering at UBC.</p>
+        </div>
+        <div class="span-2 footer__col"><h3>Projects</h3><ul><li><a href="../fpga-digit-recogniser/">FPGA</a></li><li><a href="./">Duplexer</a></li><li><a href="../../#projects">All projects</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Research</h3><ul><li><a href="../../research/">Summary</a></li><li><a href="../../files/quantum-repeater-placement-report.pdf">Report, PDF</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>About</h3><ul><li><a href="../../#experience">Work experience</a></li><li><a href="../../#teams">Design teams</a></li><li><a href="../../#about">About me</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Contact</h3><ul><li><a href="mailto:mahmoudrabie2006216@gmail.com">Email</a></li><li><a href="https://github.com/robie1337">GitHub</a></li><li><a href="https://www.linkedin.com/in/mahmoudrabie21">LinkedIn</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 Mahmoud Rabie</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="../../assets/system.js"></script>
+<script type="module" src="../../assets/motion/motion.js"></script>
+<script type="module" src="../../assets/layout/layout.js"></script>
+<script type="module" src="../../js/charts.js"></script>
+</body>
+</html>

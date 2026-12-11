@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en" data-type="service" data-radius="sharp" data-buttons="solid" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Quantum repeater placement for silicon T centres: summer research at UBC</title>
+<meta name="description" content="Summer research at UBC on placing quantum repeaters for silicon T centres across a nine-city Canadian fibre network, with the full 26-page report.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Quantum repeater placement for silicon T centres">
+<meta property="og:description" content="Summer research at UBC on where quantum repeaters should go in a nine-city Canadian fibre network, and where the published model breaks.">
+<meta property="og:image" content="https://robie1337.github.io/portfolio/research/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#ffffff">
+<meta name="site-kind" content="other">
+<meta name="page-type" content="service">
+<link rel="preload" href="../fonts/ibm-plex-sans-100-700-normal-latin-924cb912.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/fonts.css">
+<link rel="stylesheet" href="../assets/system.css">
+<link rel="stylesheet" href="../assets/motion/motion.css">
+<link rel="stylesheet" href="../assets/layout/layout.css">
+<link rel="stylesheet" href="../css/site.css">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="../assets/moments/moments.js">
+<link rel="modulepreload" href="../assets/moments/lib.js">
+<link rel="modulepreload" href="../assets/moments/pinned-chapters/moment.js">
+</head>
+<body>
+<!-- kind: service. The research page on the home page's deal (brand palette, plex, sharp, solid buttons,
+     mark stack, footer-dark, close-type). Hero: board A's datasheet front page beside the placement
+     the model chose. Moment: pinned-chapters (re-dealt: photo-chapters needs photographs that do not
+     exist), the network, the threshold and the sensitivity study. -->
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="../"><span class="mark" data-mark="stack" aria-hidden="true"></span>Mahmoud Rabie</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="../#projects">Projects</a></div>
+      <div class="nav__item"><a class="nav__link" href="./" aria-current="page">Research</a></div>
+      <div class="nav__item"><a class="nav__link" href="../#experience">Experience</a></div>
+      <div class="nav__item"><a class="nav__link" href="../#about">About</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="../Rabie_Mahmoud_Resume.pdf">Resume</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero hero-sheet" data-enter aria-labelledby="hero-h">
+    <div class="wrap">
+      <div class="hero-text">
+        <h1 id="hero-h">Quantum repeater placement</h1>
+        <div class="grid hero-split">
+          <div class="hero-copy span-5">
+            <p class="hero__lead">With Dr. Chen Feng at UBC, I've been working out where quantum repeaters should go in a fibre network between nine Canadian cities.<span class="lead__more"> I reproduced a published placement model and moved it to silicon T centre hardware. Then I found where it breaks.</span></p>
+            <div class="btn-row">
+              <a class="btn btn--primary" href="../files/quantum-repeater-placement-report.pdf">Read the report<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+              <a class="btn btn--secondary" href="https://github.com/robie1337/tcentre-repeater-placement">Code on GitHub</a>
+            </div>
+            <div class="spec">
+              <ul class="rows rows--spec">
+                <li><span class="rows__name">Network</span><span class="rows__value">9 cities, 4,810 km of fibre</span></li>
+                <li class="more"><span class="rows__name">Candidate sites</span><span class="rows__value">53, one every 80 km</span></li>
+                <li><span class="rows__name">Hardware</span><span class="rows__value">Silicon T centres, 1326 nm</span></li>
+                <li><span class="rows__name">Model</span><span class="rows__value">Mixed-integer program, HiGHS</span></li>
+                <li class="more"><span class="rows__name">Validation</span><span class="rows__value">38.5 km against roughly 40 in the paper</span></li>
+                <li><span class="rows__name">Sensitivity study</span><span class="rows__value">6,144 solves, Sobol indices</span></li>
+                <li><span class="rows__name">Status</span><span class="rows__value status">Report finished, November 2026</span></li>
+              </ul>
+            </div>
+          </div>
+          <figure class="hero-visual span-7 start-6 frame plate plate--paper">
+            <img src="../img/research/map-plan.webp" srcset="../img/research/map-plan-800.webp 800w, ../img/research/map-plan.webp 1600w" sizes="(max-width: 639px) calc(100vw - 48px), (max-width: 1023px) calc(100vw - 96px), 50vw" alt="The plan for 25 repeaters at projected T centre hardware: 23 candidate sites and two cities host repeaters, which serves 15 of the 18 city pairs" width="1600" height="1200" fetchpriority="high">
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="model" style="--h: 2" data-moment="pinned-chapters" aria-labelledby="model-h">
+    <div class="wrap mo-pc__grid">
+      <div class="mo-pc__text">
+        <h2 id="model-h">How the model works</h2>
+        <ol class="mo-pc__steps">
+          <li class="mo-pc__step">
+            <h3>Nine cities and 53 candidate sites</h3>
+            <p>The fibre runs 4,810 km from Vancouver to Montreal in 64 segments, with a candidate repeater site every 80 km.</p>
+            <figure class="mo-pc__visual"><img src="../img/research/map-network.webp" srcset="../img/research/map-network-800.webp 800w, ../img/research/map-network.webp 1600w" sizes="(max-width: 639px) calc(100vw - 48px), 50vw" alt="The nine-city network: Vancouver, Kamloops, Kelowna, Calgary, Edmonton and Saskatoon in the west, Toronto, Ottawa and Montreal in the east, with 53 candidate repeater sites along the fibre" width="1600" height="1200" loading="lazy"></figure>
+          </li>
+          <li class="mo-pc__step">
+            <h3>Where a first repeater pays off</h3>
+            <p>A first repeater pays for itself past 38.5 km in the C band, or 2 km with projected T centres. With measured ones it never does.</p>
+            <figure class="mo-pc__visual"><img src="../img/research/step-threshold.webp" srcset="../img/research/step-threshold-800.webp 800w, ../img/research/step-threshold.webp 1600w" sizes="(max-width: 639px) calc(100vw - 48px), 50vw" alt="Link length at which a first repeater pays for itself: 38.5 km in the C band with the paper's parameters, 22 km in the O band, 12.5 km with midrange T centres, 2 km with projected ones and never with measured hardware" width="1600" height="1200" loading="lazy"></figure>
+          </li>
+          <li class="mo-pc__step">
+            <h3>Coherence time matters most</h3>
+            <p>Its total Sobol index for pairs served is 0.91, and the next highest, swap success, is 0.10. The nuclear memory's measured 112 ms already covers the 16.6 ms the longest route needs.</p>
+            <figure class="mo-pc__visual"><img src="../img/research/step-sobol.webp" srcset="../img/research/step-sobol-800.webp 800w, ../img/research/step-sobol.webp 1600w" sizes="(max-width: 639px) calc(100vw - 48px), 50vw" alt="Total Sobol index for pairs served: memory coherence time 0.91, swap success 0.10, entanglement generation rate 0.06 and link fidelity 0.05" width="1600" height="1200" loading="lazy"></figure>
+          </li>
+        </ol>
+      </div>
+      <div class="mo-pc__visuals frame"></div>
+    </div>
+  </section>
+
+  <section class="section" id="wait" aria-labelledby="wait-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="wait-h">Memory wait time</h2>
+        <p>The published model only counts the time light spends in the fibre. It leaves out the time a qubit sits in memory waiting for the other links, and counting that costs about a third of the fidelity and breaks 7 to 9 of the 18 routes.</p>
+      </div>
+      <div class="fill">
+<!-- chart:budget -->
+<div class="chart chart--budget" data-chart="line" data-x0="0" data-x1="60">
+  <ul class="chart__legend"><li><span class="key key--ref"></span>Published plan, as it reports itself</li><li><span class="key key--b"></span>Published plan, delivered</li><li><span class="key key--a"></span>Waiting-aware plan, delivered</li></ul>
+  <div class="chart__box">
+    <div class="chart__y" aria-hidden="true"><span style="top:0.0%">18</span><span style="top:33.3%">12</span><span style="top:66.7%">6</span><span style="top:100.0%">0</span></div>
+    <div class="chart__plot" role="img" aria-label="Pairs served, of 18, against the repeater budget at projected hardware. At 30 repeaters the published program reports 18 pairs and delivers 7; the waiting-aware plan delivers 11. 5: 3, 2, 2; 10: 5, 4, 4; 15: 7, 6, 6; 20: 11, 6, 9; 25: 15, 5, 10; 30: 18, 7, 11; 35: 18, 9, 13; 40: 18, 9, 13; 47: 18, 10, 13; 60: 18, 10, 13.">
+      <svg viewBox="0 0 600 180" preserveAspectRatio="none" aria-hidden="true"><line class="grid-line" x1="0" x2="600" y1="180.0" y2="180.0"/><line class="grid-line" x1="0" x2="600" y1="120.0" y2="120.0"/><line class="grid-line" x1="0" x2="600" y1="60.0" y2="60.0"/><line class="grid-line" x1="0" x2="600" y1="0.0" y2="0.0"/><line class="ref-line" x1="300" x2="300" y1="0" y2="180"/><path class="series series--ref" d="M50.0,150.0L100.0,130.0L150.0,110.0L200.0,70.0L250.0,30.0L300.0,0.0L350.0,0.0L400.0,0.0L470.0,0.0L600.0,0.0"/><path class="series series--b" d="M50.0,160.0L100.0,140.0L150.0,120.0L200.0,120.0L250.0,130.0L300.0,110.0L350.0,90.0L400.0,90.0L470.0,80.0L600.0,80.0"/><path class="series series--a" d="M50.0,160.0L100.0,140.0L150.0,120.0L200.0,90.0L250.0,80.0L300.0,70.0L350.0,50.0L400.0,50.0L470.0,50.0L600.0,50.0"/></svg>
+      <span class="chart__dot" style="--k:var(--ink);left:50.0%;top:0.0%"></span><span class="chart__tag chart__tag--right" style="left:50.0%;top:0.0%">18</span><span class="chart__dot" style="--k:var(--series-b);left:50.0%;top:61.1%"></span><span class="chart__tag chart__tag--right" style="left:50.0%;top:61.1%">7</span><span class="chart__dot" style="--k:var(--series-a);left:50.0%;top:38.9%"></span><span class="chart__tag chart__tag--right" style="left:50.0%;top:38.9%">11</span>
+      <span class="chart__hair" hidden></span><div class="tip" hidden></div>
+    </div>
+    <div class="chart__x" aria-hidden="true"><span style="left:0.0%">0</span><span class="is-minor" style="left:25.0%">15</span><span style="left:50.0%">30</span><span class="is-minor" style="left:75.0%">45</span><span style="left:100.0%">60 repeaters</span></div>
+  </div>
+  <script type="application/json" class="chart__data">{"x":[5,10,15,20,25,30,35,40,47,60],"xs":" repeaters","s":[{"n":"Reported","v":[3,5,7,11,15,18,18,18,18,18],"u":""},{"n":"Delivered","v":[2,4,6,6,5,7,9,9,10,10],"u":""},{"n":"Waiting-aware","v":[2,4,6,9,10,11,13,13,13,13],"u":""}]}</script>
+</div>
+<!-- /chart:budget -->
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="hardware" aria-labelledby="hardware-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="hardware-h">What the hardware would need</h2>
+        <p>With measured T centre hardware, the network serves 3 of the 18 city pairs, all of them short. Serving all 18 would take every parameter at 61% to 88% of its published range.</p>
+      </div>
+      <div class="grid split fill">
+        <div class="span-5 spec">
+          <p class="spec__title">Needed for all 18 pairs</p>
+          <ul class="rows rows--spec rows--meter">
+            <li><span class="rows__name">Coherence time</span><span class="rows__value">16.6 ms, 61%</span><span class="meter" style="--v: 61%"></span></li>
+            <li><span class="rows__name">Generation rate</span><span class="rows__value">74.5 kHz, 74%</span><span class="meter" style="--v: 74%"></span></li>
+            <li><span class="rows__name">Link fidelity</span><span class="rows__value">0.974, 69%</span><span class="meter" style="--v: 69%"></span></li>
+            <li><span class="rows__name">Swap success</span><span class="rows__value">0.897, 88%</span><span class="meter" style="--v: 88%"></span></li>
+          </ul>
+        </div>
+        <figure class="span-7 start-6 fig">
+          <h3>Where the rate equation stops holding</h3>
+          <p>The source paper's rate equation assumes memories per node times link success probability is far above 1. In all 5,286 solves with a defined value, that product was below 1, with a median of 0.033.</p>
+          <div role="img" aria-label="Memories a node needs on an 80 km link to reach the rate equation's regime: about 40 in the C band at 0.2 dB/km, about 631 in the O band at 0.35 dB/km">
+            <p class="spec__title">Memories a node needs on an 80 km link</p>
+            <ul class="bars" aria-hidden="true">
+              <li><span>C band, 0.2 dB/km</span><span class="bars__value">about 40</span><span class="bars__track"><span class="bars__bar" style="--w: 6.3%"></span></span></li>
+              <li><span>O band, 0.35 dB/km</span><span class="bars__value">about 631</span><span class="bars__track"><span class="bars__bar" style="--w: 100%"></span></span></li>
+            </ul>
+          </div>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="report" aria-labelledby="report-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="report-h">Report</h2>
+      </div>
+      <div class="grid split fill">
+        <div class="span-5 doc">
+          <p class="doc__title">Quantum Repeater Placement for Silicon T Centres</p>
+          <p class="doc__meta">PDF, 26 pages, 309 KB. November 2026, supervised by Dr. Chen Feng.</p>
+          <div class="btn-row">
+            <a class="btn btn--primary" href="../files/quantum-repeater-placement-report.pdf">Read the report<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+            <a class="btn btn--secondary" href="https://github.com/robie1337/tcentre-repeater-placement">Code on GitHub</a>
+          </div>
+          <ol class="toc">
+            <li>Introduction</li>
+            <li>Problem Definition</li>
+            <li>Model Formulation</li>
+            <li>T Centre Hardware</li>
+            <li>Implementation</li>
+            <li>Validation Against the Source Paper</li>
+            <li>Results: Moving to the O Band</li>
+            <li>Results: Sensitivity Analysis</li>
+            <li>Waiting-Aware Coherence</li>
+            <li>Results: The Wait Changes the Plan</li>
+            <li>Conclusion</li>
+          </ol>
+        </div>
+        <figure class="span-7 start-6 frame plate">
+          <img src="../img/research/report-spread.webp" srcset="../img/research/report-spread-800.webp 800w, ../img/research/report-spread.webp 1600w" sizes="(max-width: 639px) calc(100vw - 48px), (max-width: 1023px) calc(100vw - 96px), 50vw" alt="Two pages of the report: the title page, and page 6 with the map of the nine-city network and its 53 candidate sites" width="1600" height="1200" loading="lazy">
+        </figure>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing footer--dark ground-inverse" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--type">
+      <div class="section-head">
+        <h2 id="close-h">Read my resume</h2>
+      </div>
+      <a class="btn btn--primary btn--xl btn--wide" href="../Rabie_Mahmoud_Resume.pdf">Resume<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="../"><span class="mark" data-mark="stack" aria-hidden="true"></span>Mahmoud Rabie</a>
+          <p class="footer__lede">Electrical engineering at UBC.</p>
+        </div>
+        <div class="span-2 footer__col"><h3>Projects</h3><ul><li><a href="../projects/fpga-digit-recogniser/">FPGA</a></li><li><a href="../projects/photonic-duplexer/">Duplexer</a></li><li><a href="../#projects">All projects</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Research</h3><ul><li><a href="./">Summary</a></li><li><a href="../files/quantum-repeater-placement-report.pdf">Report, PDF</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>About</h3><ul><li><a href="../#experience">Work experience</a></li><li><a href="../#teams">Design teams</a></li><li><a href="../#about">About me</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Contact</h3><ul><li><a href="mailto:mahmoudrabie2006216@gmail.com">Email</a></li><li><a href="https://github.com/robie1337">GitHub</a></li><li><a href="https://www.linkedin.com/in/mahmoudrabie21">LinkedIn</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 Mahmoud Rabie</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="../assets/system.js"></script>
+<script type="module" src="../assets/motion/motion.js"></script>
+<script type="module" src="../assets/layout/layout.js"></script>
+<script type="module" src="../js/charts.js"></script>
+</body>
+</html>

@@ -1,0 +1,338 @@
+/* The datasheet layer: board A (white paper, one ink, one signal orange, condensed IBM Plex Sans) over
+   the Taste kit in assets/, which stays byte-identical. Kit classes and tokens do the layout; this file
+   holds the brand tokens, the corners and the few parts a datasheet needs that the kit has no recipe
+   for: the spec block, plates, the two ledgers, the charts and the document card. */
+
+/* Brand tokens, as printed by: start.mjs brand --page service --bg "#FFFFFF" --ink "#111111"
+   --accent "#FF4F00" --type plex --radius sharp */
+:root {
+  --p-bg: #ffffff; --p-surface: #f1f1f1; --p-ink: #111111; --p-muted: #686868;
+  --p-accent: #ff4f00; --p-accent-ink: #111111; --p-action: #ff4f00; --p-action-ink: #111111;
+  --p-inv-bg: #111111; --p-inv-surface: #1e1e1e; --p-inv-ink: #ffffff; --p-inv-muted: #9a9a9a;
+  --p-inv-accent: #ff4f00; --p-inv-accent-ink: #111111; --p-inv-action: #ff4f00; --p-inv-action-ink: #111111;
+  --font-display: "IBM Plex Sans", system-ui, sans-serif;
+  --font-text: "IBM Plex Sans", system-ui, sans-serif;
+  --display-weight: 400;
+  --display-tracking: -0.025em;
+  --display-tracking-xl: -0.035em;
+  --ly-scale: 0.98;
+  /* the two chart series (dataviz validate_palette: all checks pass on white) */
+  --series-a: #ff4f00;   /* 1550 nm, the top port */
+  --series-b: #1b64be;   /* 1310 nm, the bottom port */
+  --stretch: 85%;        /* the display face's width axis: Plex Sans runs 75 to 100 */
+}
+
+/* Board A is square: every radius in the kit's one scale goes to 0 */
+html[data-radius] { --r-sm: 0px; --r-md: 0px; --r-lg: 0px; --r-btn: 0px; }
+
+/* Headings and the name in the condensed cut of the one family */
+h1, h2, .nav__logo, .footer__mark, .spec__title, .doc__title { font-stretch: var(--stretch); }
+
+/* ---------------------------------------------------------------- hero: the first page of a datasheet */
+.hero-sheet .hero-text { height: 100%; display: flex; flex-direction: column; gap: var(--s-6); }
+.hero-sheet h1 { font-size: clamp(48px, 5.4vw + 14px, 96px); line-height: .92; letter-spacing: var(--display-tracking-xl);
+  text-box: trim-both cap alphabetic; text-wrap: balance; }
+.hero-sheet .hero-split { flex: 1 1 0; min-height: 0; align-items: stretch; }
+.hero-sheet .hero-copy > .btn-row { margin-top: var(--s-5); }
+.hero-sheet .hero-copy > .spec { margin-top: var(--s-7); }
+
+/* ---------------------------------------------------------------- the spec block: a title over .rows--spec */
+.spec { display: grid; gap: 0; }
+.spec__title { display: block;
+  margin: 0 0 var(--s-4); font: var(--display-weight) var(--t-card)/1.3 var(--font-display); font-stretch: var(--stretch); }
+.spec__title .muted { margin-left: var(--s-3); font-size: var(--t-small); font-stretch: 100%; }
+.spec .rows { margin: 0; padding: 0; list-style: none; }
+.spec > .link { margin-top: var(--s-5); justify-self: start; }
+/* a state, set the way a datasheet marks one: a small square of the signal colour, the words in ink */
+.status::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: var(--s-2);
+  background: var(--accent); vertical-align: .08em; }
+/* the colour key of a series, beside the words that name it */
+.key { display: inline-block; width: 12px; height: 2px; margin-right: var(--s-2); vertical-align: .3em; background: var(--k); }
+.key--a { --k: var(--series-a); } .key--b { --k: var(--series-b); }
+
+/* ---------------------------------------------------------------- plates: a figure on the surface ground */
+.frame.plate { display: flex; flex-direction: column; align-items: stretch; justify-content: center; gap: var(--s-6); padding: clamp(var(--s-5), 3.4vw, var(--s-7)); margin: 0; }
+.frame.plate::before { display: none; }
+.plate > img { display: block; width: 100%; height: auto; min-height: 0; object-fit: contain; }
+.plate--photo { padding: 0 !important; }
+.plate--photo > img { width: 100%; height: 100%; object-fit: cover; }
+.plate--paper { background: var(--bg); padding: var(--s-4) !important; }
+.split { align-items: stretch; }
+.split > .spec { align-content: start; }
+.split > .plate { height: 100%; min-height: 0; }
+
+/* the hero plate: 32 weight maps, then one digit and the ten scores it gets */
+.plate--fpga > .plate__weights { flex: 0 1 auto; max-height: 62%; }
+.run { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--s-6); align-items: end; }
+.run__digit { display: block; width: clamp(72px, 7.4vw, 112px); height: auto; aspect-ratio: 1; image-rendering: pixelated; border: 1px solid var(--line); background: var(--bg); }
+.scores { position: relative; display: grid; grid-template-rows: minmax(0, 1fr) auto; height: clamp(80px, 8.4vw, 124px); }
+.scores__plot { display: block; width: 100%; height: 100%; overflow: visible; }
+.scores__zero { stroke: color-mix(in oklab, var(--ink) 40%, transparent); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.scores__bar { fill: color-mix(in oklab, var(--ink) 26%, var(--surface)); }
+.scores__bar.is-top { fill: var(--accent); }
+.scores__hit { fill: transparent; }
+.scores__labels { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); margin: var(--s-2) 0 0; padding: 0; list-style: none;
+  font-size: var(--t-label); color: var(--muted); text-align: center; font-variant-numeric: tabular-nums; }
+.scores__labels .is-top { color: var(--ink); font-weight: 500; }
+
+/* ---------------------------------------------------------------- ledgers: the projects and experience tables */
+.ledger { margin: 0; padding: 0; list-style: none; }
+.ledger > li { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--s-1);
+  padding-block: var(--s-4); border-bottom: 1px solid var(--line); align-items: stretch; }
+.ledger > li:first-child { padding-top: 0; }
+.ledger__name { grid-column: 1 / span 4; font-weight: 500; }
+.ledger__name small { display: block; font-size: var(--t-small); font-weight: 400; color: var(--muted); }
+.ledger__name a { color: inherit; text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 4px;
+  transition: text-decoration-color var(--dur) var(--ease); }
+.ledger__name a:hover { text-decoration-color: currentColor; }
+.ledger__text { grid-column: 5 / span 6; margin: 0; max-width: 62ch; }
+.ledger__when { grid-column: 11 / span 2; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+@media (max-width: 1023px) {
+  .ledger > li { grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--s-5); }
+  .ledger__name { grid-column: 1; }
+  .ledger__when { grid-column: 2; grid-row: 1; }
+  .ledger__text { grid-column: 1 / -1; }
+}
+
+/* a ledger in a split's narrow column: the name and the dates on one line, the words under them */
+.ledger--stack > li { grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--s-5); }
+.ledger--stack .ledger__name { grid-column: 1; }
+.ledger--stack .ledger__when { grid-column: 2; grid-row: 1; }
+.ledger--stack .ledger__text { grid-column: 1 / -1; margin-top: var(--s-1); }
+
+/* ---------------------------------------------------------------- work experience: one time scale, Jan 2025 to Aug 2027 */
+/* 28 months across the wrap, a Gantt chart: every role one bar of the same ink and height, each on its own
+   row so two roles that touch never run together, its organisation's short name inside it; its words start
+   under the axis where its bar starts. The track is the picture (role img, its words in the list below it). */
+.timeline { --months: 28; display: grid; align-content: center; gap: var(--s-6); }
+/* the track takes the height the roles leave: each year heads its own line, which runs down to the axis;
+   the axis and its month ticks are one strip along its foot */
+.timeline__track { position: relative; min-height: clamp(120px, 11vw, 168px); }
+.timeline__track::before { content: ""; position: absolute; inset: auto 0 0 0; height: 8px; border-bottom: 1px solid var(--ink);
+  background: repeating-linear-gradient(90deg, var(--line-strong) 0 1px, transparent 1px calc(100% / var(--months))); }
+@media (min-width: 1024px) { .timeline { grid-template-rows: minmax(0, 1fr) auto; align-content: stretch; } }
+.timeline__year { position: absolute; left: calc(var(--m) / var(--months) * 100%); top: 0; bottom: var(--s-4); display: flex; align-items: flex-start;
+  padding: 0 0 0 var(--s-3); border-left: 1px solid var(--ink);
+  font: var(--display-weight) clamp(56px, 6vw, 104px)/0.8 var(--font-display); font-stretch: var(--stretch);
+  letter-spacing: var(--display-tracking); font-variant-numeric: tabular-nums; }
+/* the rows sit on the axis, the first role at the top, so the bars step down to the right as time runs: one svg
+   drawing as tall as three bars and two gaps of 0.4 bar, its bars and names placed in percent (index.html) */
+.timeline__lanes { --bar: clamp(22px, 2vw, 28px); position: absolute; left: 0; bottom: calc(8px + var(--s-4)); display: block;
+  width: 100%; height: calc(var(--bar) * 3.8); }
+.timeline__bar { fill: var(--ink); }
+.timeline__label { fill: var(--bg); font-family: var(--font-text); font-size: var(--t-small); font-weight: 500; dominant-baseline: central; }
+.timeline__year::after { content: ""; position: absolute; left: -1px; top: 100%; height: var(--s-4); border-left: 1px solid var(--ink); }
+.timeline__list { display: grid; grid-template-columns: repeat(var(--months), minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
+.tl { display: grid; align-content: start; padding-right: var(--gutter); }
+.tl__when { margin: 0; font-size: var(--t-small); color: var(--muted); font-variant-numeric: tabular-nums; }
+.tl__role { margin: var(--s-2) 0 0; font: 500 var(--t-lead)/1.3 var(--font-text); letter-spacing: -0.01em; }
+.tl__org { margin: 0; color: var(--muted); }
+.tl__text { margin: var(--s-3) 0 0; max-width: 42ch; }
+/* below the desktop the time runs down a rail: each role a bar as long as its months, its words beside it */
+@media (max-width: 1023px) {
+  .timeline__track { display: none; }
+  .timeline__list { position: relative; grid-template-columns: minmax(0, 1fr); row-gap: var(--s-6); padding-left: 36px; }
+  .timeline__list::before { content: ""; position: absolute; left: 5px; top: 4px; bottom: 4px; width: 1px; background: var(--line-strong); }
+  .tl { position: relative; grid-column: 1 !important; padding-right: 0; }
+  .tl::before { content: ""; position: absolute; left: -36px; top: 3px; width: 11px; height: calc(var(--len) * 9px); background: var(--ink); }
+  .tl__text { max-width: 62ch; }
+}
+
+/* ---------------------------------------------------------------- about: the portrait */
+.develop { margin: 0; overflow: hidden; height: 100%; min-height: 0; background: var(--surface); }
+.develop > img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 14%; }
+
+/* ---------------------------------------------------------------- charts (dataviz: thin marks, recessive axes, text in ink) */
+.chart { display: grid; gap: var(--s-4); }
+.chart__legend { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-6); margin: 0; padding: 0; list-style: none; font-size: var(--t-small); }
+.chart__box { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; column-gap: var(--s-3); min-height: 0; }
+.chart__y { position: relative; grid-row: 1; width: 40px; font-size: var(--t-label); color: var(--muted); font-variant-numeric: tabular-nums; }
+.chart__y span { position: absolute; right: 0; transform: translateY(-50%); }
+.chart__plot { position: relative; grid-row: 1; grid-column: 2; min-height: 0; touch-action: pan-y; }
+.chart__plot > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.chart__x { position: relative; grid-row: 2; grid-column: 2; height: 28px; font-size: var(--t-label); color: var(--muted); font-variant-numeric: tabular-nums; }
+.chart__x span { position: absolute; top: 8px; transform: translateX(-50%); white-space: nowrap; }
+.chart__x span:last-child { transform: translateX(-100%); }
+/* a phone keeps every other tick, so the last label (its unit) never runs into the one before */
+@media (max-width: 639px) { .chart__x .is-minor { display: none; } }
+.grid-line { stroke: var(--line); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.ref-line { stroke: color-mix(in oklab, var(--ink) 45%, transparent); stroke-width: 1; stroke-dasharray: 3 4; vector-effect: non-scaling-stroke; }
+.series { fill: none; stroke-width: 2; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.series--a { stroke: var(--series-a); } .series--b { stroke: var(--series-b); }
+.chart__dot { position: absolute; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: var(--k); box-shadow: 0 0 0 2px var(--bg); }
+.chart__tag { position: absolute; transform: translate(-50%, -100%); font-size: var(--t-small); white-space: nowrap; background: color-mix(in oklab, var(--bg) 88%, transparent); padding: 0 var(--s-1); }
+.chart__hair { position: absolute; top: 0; bottom: 0; width: 1px; background: color-mix(in oklab, var(--ink) 55%, transparent); pointer-events: none; }
+.tip { position: absolute; z-index: 3; pointer-events: none; padding: var(--s-2) var(--s-3); background: var(--p-inv-bg); color: var(--p-inv-ink);
+  font-size: var(--t-small); line-height: 1.4; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.tip[hidden], .chart__hair[hidden] { display: none; }
+
+/* horizontal bars: one series, values at the end; an estimate is hatched, not a second colour */
+.bars { display: grid; gap: var(--s-5); margin: 0; padding: 0; list-style: none; }
+.bars > li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s-2) var(--s-4); align-items: baseline; }
+.bars__track { grid-column: 1 / -1; height: 12px; }
+.bars__bar { display: block; height: 100%; width: var(--w); background: var(--ink); }
+.bars > li.is-estimate .bars__bar { background: repeating-linear-gradient(135deg, var(--ink) 0 2px, transparent 2px 6px); outline: 1px solid var(--ink); outline-offset: -1px; }
+.bars__value { font-variant-numeric: tabular-nums; font-weight: 500; }
+
+/* a meter under a spec row: how much of the chip one design uses */
+.rows--meter > li { row-gap: var(--s-2); }
+.meter { grid-column: 1 / -1; display: block; height: 6px; background: var(--line); }
+.meter::before { content: ""; display: block; height: 100%; width: var(--v); background: var(--ink); }
+
+/* a strip of 4,096 bytes with the three that went missing */
+.strip { position: relative; padding-top: 32px; }
+.strip__track { display: block; height: 28px; background: color-mix(in oklab, var(--ink) 8%, var(--bg)); border: 1px solid var(--line); }
+.strip__tick { position: absolute; top: 24px; width: 2px; height: 44px; margin-left: -1px; background: var(--accent); }
+.strip__tick span { position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%); font-size: var(--t-label); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.strip__ends { display: flex; justify-content: space-between; margin-top: var(--s-2); font-size: var(--t-label); color: var(--muted); font-variant-numeric: tabular-nums; }
+.plate--strips { gap: var(--s-7); }
+.strip-set { display: grid; }
+.strip-set > .spec__title { margin: 0; }
+
+/* ---------------------------------------------------------------- project pages: figures */
+/* the block diagram: one drawing for a wide plate, a taller one where the plate is narrow (a phone, and
+   1024 to 1279 beside the words), so no label is drawn smaller than 12px */
+.plate--diagram { padding: clamp(var(--s-4), 2.4vw, var(--s-6)) !important; }
+.bd { flex: 1 1 0; min-height: 0; display: grid; }
+.bd > svg { display: block; width: 100%; height: 100%; min-height: 0; overflow: visible; }
+.bd > .bd__tall { display: none; }
+@media (max-width: 639px), (min-width: 1024px) and (max-width: 1279px) {
+  .bd > .bd__wide { display: none; }
+  .bd > .bd__tall { display: block; }
+}
+.bd text { font-family: var(--font-text); fill: var(--ink); text-anchor: middle; }
+.bd .bd__name { font-size: 18px; font-weight: 500; }
+.bd .bd__sub { font-size: 15px; fill: var(--muted); }
+.bd .bd__on-core { fill: var(--bg); }
+.bd .bd__io { font-size: 16px; text-anchor: start; }
+.bd .bd__chip-name { font-size: 15px; fill: var(--muted); text-anchor: end; }
+.bd__box { fill: var(--bg); stroke: var(--ink); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.bd__core { fill: var(--ink); }
+.bd__chip { fill: none; stroke: color-mix(in oklab, var(--ink) 45%, transparent); stroke-width: 1.2; stroke-dasharray: 6 5; vector-effect: non-scaling-stroke; }
+.bd__wire { stroke: var(--ink); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.bd__head { fill: var(--ink); }
+
+/* a chart standing as a figure: its title above (never a caption under it) */
+.chart-fig { margin: 0; display: grid; gap: var(--s-5); align-content: start; }
+.bars--sm { gap: var(--s-3); }
+.bars--sm .bars__track { height: 8px; }
+.bars > li.is-fail .bars__bar { background: color-mix(in oklab, var(--ink) 24%, var(--bg)); }
+
+/* a column of charts, and one round trip as a stacked bar: the parts with a 2px gap, the network a sliver
+   in the signal colour (at least 3px, so it shows) */
+.charts-col { display: grid; gap: var(--s-8); align-content: start; }
+.trip { display: flex; gap: 2px; height: 16px; }
+.trip__seg { flex: 0 0 auto; width: var(--w); min-width: 3px; background: var(--ink); }
+.trip__seg.is-core { background: var(--accent); }
+.trip__seg.is-rest { background: color-mix(in oklab, var(--ink) 24%, var(--bg)); }
+@media (max-width: 1023px) { .wide-only { display: none; } }
+
+/* small multiples: the bench notes, each a title, two lines and its chart */
+.figs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-7) var(--gutter); align-content: center; }
+.fig { margin: 0; display: grid; gap: var(--s-3); align-content: start; }
+.fig h3 { margin: 0; font: 500 var(--t-lead)/1.3 var(--font-text); letter-spacing: -0.01em; }
+.fig p { margin: 0; max-width: 56ch; }
+.fig > [role="img"] { margin-top: var(--s-2); }
+@media (max-width: 639px) {
+  .figs { grid-template-columns: minmax(0, 1fr); gap: var(--s-6); }
+  /* four small multiples take two phone screens (--hm: 2), spread over both */
+  main > :is(section, .section) > .wrap > .figs.fill { flex: 1 0 auto; align-content: space-between; }
+}
+
+/* the board's 1,000 answers */
+.board { position: relative; display: grid; gap: var(--s-4); align-content: center; }
+.board__plot { display: block; width: 100%; height: auto; }
+.board__cell { fill: var(--ink); }
+.board__cell.is-wrong { fill: var(--accent); }
+.key--sq { width: 10px; height: 10px; vertical-align: -1px; --k: var(--ink); }
+.key--hit { --k: var(--accent); }
+.key--rest { --k: color-mix(in oklab, var(--ink) 24%, var(--bg)); }
+.key--dot { width: 10px; height: 10px; border-radius: 50%; vertical-align: -1px; }
+.key--ref { --k: repeating-linear-gradient(90deg, var(--ink) 0 4px, transparent 4px 7px); }
+
+/* a line chart that fills what its section leaves */
+.fill > .chart { height: 100%; }
+.chart { grid-template-rows: auto minmax(0, 1fr); }
+.chart__box { min-height: 220px; }
+.series--ref { stroke: var(--ink); stroke-dasharray: 5 5; }
+.chart__tag--right { transform: translate(10px, -50%); }
+
+/* the grading ladder: two dots a row, the span between them, the values at the right */
+.dots { position: relative; display: grid; gap: var(--s-4); align-content: center; }
+.dots__rows { margin: 0; padding: 0; list-style: none; }
+.dots__row, .dots__axis { display: grid; grid-template-columns: minmax(0, 14em) minmax(0, 1fr) 6.5em; column-gap: var(--s-5); align-items: center; }
+.dots__row { padding-block: var(--s-3); border-bottom: 1px solid var(--line); }
+.dots__name { font-size: var(--t-small); }
+.dots__track { position: relative; height: 16px; }
+.dots__span { position: absolute; top: 50%; height: 2px; margin-top: -1px; background: color-mix(in oklab, var(--ink) 30%, transparent); }
+.dots__dot { position: absolute; top: 50%; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; background: var(--k); box-shadow: 0 0 0 2px var(--bg); }
+.dots__dot--a { --k: var(--series-a); } .dots__dot--b { --k: var(--series-b); }
+.dots__vals { text-align: right; font-size: var(--t-small); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.dots__axis { font-size: var(--t-label); color: var(--muted); font-variant-numeric: tabular-nums; }
+.dots__ticks { position: relative; height: 1.6em; }
+.dots__ticks span { position: absolute; top: var(--s-1); transform: translateX(-50%); }
+.dots__ticks span:first-child { transform: none; }
+.dots__ticks span:last-child { transform: translateX(-100%); }
+@media (max-width: 639px) {
+  .dots__row, .dots__axis { grid-template-columns: minmax(0, 1fr) auto; row-gap: var(--s-1); }
+  .dots__name { grid-column: 1 / -1; }
+  .dots__axis > span:first-child { display: none; }
+}
+
+/* a note under a spec block: an admission, in ink, at reading size */
+.spec__note { margin: var(--s-5) 0 0; max-width: 48ch; }
+/* the statement (word-highlight) stands in the middle of its screen */
+main > .statement > .wrap { justify-content: center; }
+
+/* ---------------------------------------------------------------- the document card: a report to read or download */
+.doc { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-5); align-content: start; }
+.doc__cover { display: block; width: 100%; height: auto; border: 1px solid var(--line); background: var(--bg); }
+.doc__title { margin: 0; font: var(--display-weight) var(--t-h3)/1.2 var(--font-display); letter-spacing: var(--display-tracking); }
+.doc__meta { margin: 0; color: var(--muted); font-size: var(--t-small); }
+.toc { margin: 0; padding: 0; list-style: none; counter-reset: toc; columns: 2; column-gap: var(--gutter); }
+.toc li { counter-increment: toc; break-inside: avoid; display: grid; grid-template-columns: 2.2em minmax(0, 1fr); padding-block: var(--s-2); border-bottom: 1px solid var(--line); }
+.toc li::before { content: counter(toc); color: var(--muted); font-variant-numeric: tabular-nums; }
+/* the contents list only where its two columns fit beside the pages: a phone and the 1024-1279 split get the
+   title, the buttons and the pages, the PDF carries the rest */
+@media (max-width: 639px), (min-width: 1024px) and (max-width: 1279px) { .doc > .toc { display: none; } }
+
+/* ---------------------------------------------------------------- screens smaller than the content */
+/* 1024 to 1279 and short desktop screens: the hero keeps three spec rows and the lead's first sentence */
+@media (min-width: 1024px) and (max-width: 1279px), (min-width: 1024px) and (max-height: 860px) {
+  .hero-sheet .rows > li.more, .hero-sheet .lead__more { display: none; }
+  .hero-sheet .hero-copy > .spec { margin-top: var(--s-6); }
+}
+/* the tablet stacks the words, then the plate in what is left */
+@media (max-width: 1023px) {
+  .hero-sheet .hero-split { display: flex; flex-direction: column; gap: var(--s-6); }
+  .hero-sheet .hero-copy > .spec { margin-top: var(--s-6); }
+  .hero-sheet .hero-visual { flex: 1 1 0; min-height: 200px; }
+  .hero-sheet .rows > li.more, .plate--fpga > .run { display: none; }
+  .plate--fpga > .plate__weights { max-height: 100%; height: 100%; }
+  .split > .plate { height: auto; }
+}
+/* a phone: the name, the line, the two actions and the plate; the spec block is on the FPGA page */
+@media (max-width: 639px) {
+  .hero-sheet .hero-copy > .spec, .hero-sheet .lead__more { display: none; }
+  .hero-sheet .hero-visual { min-height: 180px; }
+  .plate--fpga > .run { display: grid; }
+  .plate--fpga > .plate__weights { height: auto; max-height: none; }
+  main > :is(section, .section) > .wrap > .fill, main > :is(section, .section) > .wrap > .group > .fill { flex: none; }
+  .split > .plate, .split > .develop { height: auto; width: 100%; align-self: start; }
+  .split > .plate--photo { aspect-ratio: 16 / 10; }
+  .split > .develop { aspect-ratio: 4 / 3; }
+  .rows > li.phone-cut { display: none; }
+  #projects { --hm: 2; }
+  #projects > .wrap { display: flex; flex-direction: column; }
+  #projects > .wrap > .group { flex: 1 0 auto; display: flex; flex-direction: column; }
+  #projects .ledger { flex: 1 0 auto; display: flex; flex-direction: column; }
+  #projects .ledger > li { flex: 1 0 auto; align-content: center; }
+  .chart__y { width: 34px; }
+}
+/* a narrow phone: the kit squeezes a value to 11 characters; a spec value gets the wider half instead */
+@media (max-width: 479px) {
+  .spec .rows > li { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); }
+  .spec .rows__value { max-width: none; }
+}
+/* a ledger split in two groups (two screens on a phone) reads as one list above that */
+@media (min-width: 640px) { .group + .group > .ledger > li:first-child { padding-top: var(--s-4); } }
