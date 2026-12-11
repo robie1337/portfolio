@@ -104,21 +104,23 @@ h1, h2, .nav__logo, .footer__mark, .spec__title, .doc__title { font-stretch: var
 /* 28 months across the wrap, a Gantt chart: every role one bar of the same ink and height, each on its own
    row so two roles that touch never run together, its organisation's short name inside it; its words start
    under the axis where its bar starts. The track is the picture (role img, its words in the list below it). */
-.timeline { --months: 28; display: grid; align-content: center; gap: var(--s-6); }
+.timeline { --months: 28; --year: clamp(56px, 6vw, 104px); --lane: clamp(22px, 2vw, 28px);
+  display: grid; align-content: center; gap: var(--s-6); }
 /* the track takes the height the roles leave: each year heads its own line, which runs down to the axis;
-   the axis and its month ticks are one strip along its foot */
-.timeline__track { position: relative; min-height: clamp(120px, 11vw, 168px); }
+   the axis and its month ticks are one strip along its foot. It is never shorter than a year's line box, a
+   16px gap, the three rows of bars and the axis, so on a short screen the bars cannot reach the numerals */
+.timeline__track { position: relative; min-height: calc(var(--year) * 0.8 + var(--s-4) + var(--lane) * 3.8 + 8px + var(--s-4)); }
 .timeline__track::before { content: ""; position: absolute; inset: auto 0 0 0; height: 8px; border-bottom: 1px solid var(--ink);
   background: repeating-linear-gradient(90deg, var(--line-strong) 0 1px, transparent 1px calc(100% / var(--months))); }
 @media (min-width: 1024px) { .timeline { grid-template-rows: minmax(0, 1fr) auto; align-content: stretch; } }
 .timeline__year { position: absolute; left: calc(var(--m) / var(--months) * 100%); top: 0; bottom: var(--s-4); display: flex; align-items: flex-start;
   padding: 0 0 0 var(--s-3); border-left: 1px solid var(--ink);
-  font: var(--display-weight) clamp(56px, 6vw, 104px)/0.8 var(--font-display); font-stretch: var(--stretch);
+  font: var(--display-weight) var(--year)/0.8 var(--font-display); font-stretch: var(--stretch);
   letter-spacing: var(--display-tracking); font-variant-numeric: tabular-nums; }
 /* the rows sit on the axis, the first role at the top, so the bars step down to the right as time runs: one svg
    drawing as tall as three bars and two gaps of 0.4 bar, its bars and names placed in percent (index.html) */
-.timeline__lanes { --bar: clamp(22px, 2vw, 28px); position: absolute; left: 0; bottom: calc(8px + var(--s-4)); display: block;
-  width: 100%; height: calc(var(--bar) * 3.8); }
+.timeline__lanes { position: absolute; left: 0; bottom: calc(8px + var(--s-4)); display: block;
+  width: 100%; height: calc(var(--lane) * 3.8); }
 .timeline__bar { fill: var(--ink); }
 .timeline__label { fill: var(--bg); font-family: var(--font-text); font-size: var(--t-small); font-weight: 500; dominant-baseline: central; }
 .timeline__year::after { content: ""; position: absolute; left: -1px; top: 100%; height: var(--s-4); border-left: 1px solid var(--ink); }
@@ -297,8 +299,36 @@ main > .statement > .wrap { justify-content: center; }
 @media (max-width: 639px), (min-width: 1024px) and (max-width: 1279px) { .doc > .toc { display: none; } }
 
 /* ---------------------------------------------------------------- screens smaller than the content */
+/* From 1280 up the kit holds every section at exactly its screens. A short screen (1280x650: a laptop at
+   250% with the browser maximized; 1366x768, 1536x864) is shorter than the content, and
+   what did not fit ran over the next section. There every section keeps at least its screens and grows
+   with its content. At 1440x900 nothing moves */
+@media (min-width: 1280px) and (max-height: 899px) {
+  main > :is(section, .section):not(.hero, .section--hero), footer.closing {
+    height: auto; min-height: calc(var(--h, 1) * 100vh); min-height: calc(var(--h, 1) * 100svh);
+  }
+  :where(main > :is(section, .section):not(.hero, .section--hero), footer.closing) { display: flex; flex-direction: column; }
+  main > :is(section, .section):not(.hero, .section--hero) > :is(.wrap, .container), footer.closing > .wrap { flex: 1 0 auto; height: auto; min-height: 0; }
+}
+/* the hero grows the same way there, and on a short screen from 640 to 1279 */
+@media (min-width: 1280px) and (max-height: 899px), (min-width: 640px) and (max-height: 760px) {
+  main > :is(.hero, .section--hero) { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: 1fr;
+    height: auto; min-height: 100vh; min-height: 100svh; }
+  main > :is(.hero, .section--hero) > .wrap { height: auto; }
+  .hero-sheet .hero-split { min-height: auto; }
+  .hero-sheet .hero-visual { contain: size; min-height: 240px; }
+}
+/* wherever a section grows (from 640 to 1279 by the kit's own rule) its .fill counts its content, which
+   the kit's min-height 0 left out: the speed and bug sections ran over at 1024x768. The flex basis stays
+   0, so a chart at 100% of its fill still has a height to take. A picture that fills its half of a split
+   takes the height the words leave but never sets it: sized from its photograph it would stretch a
+   section past its screen even where the words fit. The charts and the strips carry text, so they count */
+@media (min-width: 640px) and (max-width: 1279px), (min-width: 1280px) and (max-height: 899px) {
+  main > :is(section, .section) > .wrap > .fill, main > :is(section, .section) > .wrap > .group > .fill { min-height: auto; }
+  .split.fill > :is(.plate:not(.plate--strips), .develop) { contain: size; min-height: 240px; }
+}
 /* 1024 to 1279 and short desktop screens: the hero keeps three spec rows and the lead's first sentence */
-@media (min-width: 1024px) and (max-width: 1279px), (min-width: 1024px) and (max-height: 860px) {
+@media (min-width: 1024px) and (max-width: 1279px), (min-width: 1024px) and (max-height: 899px) {
   .hero-sheet .rows > li.more, .hero-sheet .lead__more { display: none; }
   .hero-sheet .hero-copy > .spec { margin-top: var(--s-6); }
 }
